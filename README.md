@@ -36,13 +36,35 @@ As of 10/30/2026 I have contributed to the project in several ways, including bu
 
 ## Check-In Milestone 2 - Nov 26
 ### Group Report
-Put your group check-in Devlog here.
+Prompts for Milestone 2: Group
+
+TEAM DEVLOG (Logan’s Part):
+
+Prompt 1:
+As stated prior, the project is a little behind at the moment, not for lack of trying. Some of the tasks that Damien assigns are rather nebulous in explanation, which doesn’t help with clear communication, however I have noticed his progress in that regard, which I applaud him for. I think the biggest part of the scope would be to eliminate as much “clutter” or “ fluff” as possible and only focus on making what is essentially a vertical slice of the game. It’s not really a matter of needing to work harder per-say, but it is a matter of delegating tasks that both of us can communicate with each other on, rather than just leaving a task exclusively to one person. Asking for help is important in almost every industry, after all.
+
+
+Prompt 2:
+
+The scriptable objects we use are the pickup objects that we have littered around the play area, and the cookware itself. These allow us to make progress on different combinations, as well as different objectives much faster than if we hard-coded them. In other words, it’s much more scalable. For example, the stove only works with the ground meat scriptable object, otherwise, the cooking process will fail.
+
+
 
 ### Damien Zemanek
-Put your individual check-in Devlog here.
+Damien did not do his part.
 
 ### Logan Kane
-Put your individual check-in Devlog here.
+Prompts for Milestone 2: Individual
+
+
+Prompt 1:
+I wrote several scripts including but not limited to: The Custom UI scripts, The trash Can functionality and prefab and The Cookbook UI and scripts. All of these things were made inside of unity in some way, shape or form and relate back to their respective scripts. For the trash can, it simply checks and destroys pickup objects in an area, nothing fancy. For the Cookbook, it detects a player input and then changes some UI features on the screen and allows the mouse to move instead of being locked and hidden. For the UI scripts, it was simply a matter of making and plugging in parameters, making a UI object in the scene, and writing the parameters to the UI object. It was a great learning experience, because I was able to further learn more about programming as a whole and how to do it properly. 
+
+
+Prompt 2:
+
+Programming isn’t my strongest skill, however, I intend to grow upon it with the help of the people surrounding me and the internet. The scripts that I made either took an extremely short amount of time (such as the trash can (30 minutes)) to the complex UI system (~5 hours). My Devlogs are accurate as for what I've learned and the tasks I have completed, as for time estimates, it is VERY hard to pin down such a wide ranging span of variables. The main problem I am facing right now is that not all of our tasks are done at the moment, which is very concerning to me. I have been doing my best to keep up with Damien, but that can be hard with his limited availability, which is one of the contributors to my stress at the moment. My best solution would be to put some of the less important tasks on the backlog until I can catch up.
+
 
 <hr>
 
