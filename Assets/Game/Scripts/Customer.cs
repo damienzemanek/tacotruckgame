@@ -1,8 +1,9 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-public class Customer : Interactible
+public class Customer : MonoBehaviour
 {
     OrderTracker orders => OrderTracker.Instance;
     
@@ -10,49 +11,20 @@ public class Customer : Interactible
     [ReadOnly] public CustomersConfig config;
     public Vector3 walkAwayPositionOffset;
     public float walkAwayDuration;
-    public CustomerStates state = CustomerStates.AvaliableToTakeOrder;
-    
-    public enum CustomerStates
-    {
-        AvaliableToTakeOrder,
-        WaitingOnFood,
-        Done,
-    }
-    
-    public void AvaliableToTakeOrder()
-    {
-        state = CustomerStates.AvaliableToTakeOrder;
-    }
 
-    public void OrderTaken()
+    public SpriteRenderer sprRend_Order;
+    
+    public void DisplayOrder()
     {
-        state = CustomerStates.WaitingOnFood;
+        sprRend_Order.sprite = config.customers[myIndex].order.art;
+        sprRend_Order.gameObject.SetActive(true);
     }
     
     public void GivenFood()
     {
-        state = CustomerStates.Done;
+        sprRend_Order.gameObject.SetActive(false);
         transform.DOLocalMove(transform.position + walkAwayPositionOffset, walkAwayDuration);
     }
-
-    public override InteractionEventCtx GetInteractionCtx(Interactor withInteractor)
-    {
-        return new InteractionEventCtx()
-        {
-            _gameObject = gameObject,
-            _interactor = withInteractor,
-            interactionPrompt = GetInteractionPrompt()
-        };
-    }
-
-    string GetInteractionPrompt()
-    {
-        switch (state)
-        {
-            case CustomerStates.AvaliableToTakeOrder: return "Take Order";
-            case CustomerStates.Done: return string.Empty;
-            case CustomerStates.WaitingOnFood: return orders.placementZone.hasAllIngredients ? "Give Food" : string.Empty;
-        }
-        return string.Empty;
-    }
+    
+    
 }

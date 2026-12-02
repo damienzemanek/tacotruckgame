@@ -1331,14 +1331,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1747010580207806085, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: m_RenderPostProcessing
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2685562788921248414, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3762616573478462556, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1
@@ -1379,84 +1371,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6399223295433039122, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: field of view
-      value: 82
-      objectReference: {fileID: 0}
+    - target: {fileID: 6263077122573519307, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
+      propertyPath: _textbox
+      value: 
+      objectReference: {fileID: 399454723}
     - target: {fileID: 7250873705630967289, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7250873705630967289, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7938974204069199245, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: m_Constraints
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7938974204069199245, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: m_Interpolate
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7938974204069199245, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8347438769762699766, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: m_SlopeLimit
-      value: 45
-      objectReference: {fileID: 0}
-    - target: {fileID: 8347438769762699766, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      propertyPath: m_StepOffset
-      value: 0.8
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7444875930840818177, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 892347736}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7250873705630967289, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 204897374}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
---- !u!1 &204897371 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7250873705630967289, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-  m_PrefabInstance: {fileID: 204897370}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &204897372 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7444875930840818177, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-  m_PrefabInstance: {fileID: 204897370}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &204897373 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9203170668322544028, guid: ecb48697772ecec40aaa8d8ea9804e1a, type: 3}
-  m_PrefabInstance: {fileID: 204897370}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &204897374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 204897371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e6b3188b75fbfa4ba3c991858dafdd4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactor
-  _camera: {fileID: 204897373}
-  _interactDistance: 3
-  _textbox: {fileID: 399454723}
-  grabber: {fileID: 892347733}
-  interactionMask:
-    serializedVersion: 2
-    m_Bits: 64
-  holdingDownMouse: 0
 --- !u!1 &207142534
 GameObject:
   m_ObjectHideFlags: 0
@@ -4173,56 +4100,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1216905083}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!1 &892347732
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 892347736}
-  - component: {fileID: 892347733}
-  m_Layer: 0
-  m_Name: Grabber Parent
-  m_TagString: Untagged
-  m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &892347733
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 892347732}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 270ebef68ab86d449ad69248d52f3f3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Grabber
-  grabbedRb: {fileID: 0}
-  grabPoint: {fileID: 892347736}
-  releaseForce: 1
-  moveDuration: 0.5
-  grabbed: 0
-  grabSmoothingTime: 0.001
---- !u!4 &892347736
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 892347732}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.037, z: 1.099}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 204897372}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &916321061
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4985,15 +4862,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 932de7033b28433459ab71c11924e0c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UserInterface
+  _uiCanvas: {fileID: 0}
   _timer: 0
   _textName: 
   _fontSize: 36
+  _textColor: {r: 0, g: 0, b: 0, a: 1}
+  _newTextReads: Test
   _xOffset: 0
   _yOffset: 0
-  _textColor: {r: 0, g: 0, b: 0, a: 1}
-  _textDissapears: 1
-  _dissapearTime: 4
-  _newTextReads: Test
+  _page: 0
+  _uiCookbook: {fileID: 0}
+  _pageLeftButton: {fileID: 0}
+  _pageRightButton: {fileID: 0}
+  _CurrentPages: []
 --- !u!1 &1115656177
 GameObject:
   m_ObjectHideFlags: 0

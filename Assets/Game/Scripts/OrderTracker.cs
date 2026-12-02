@@ -28,7 +28,7 @@ public class OrderTracker : Singleton<OrderTracker>
 
     private void Start()
     {
-        StartGame();
+        currentCustomer = -1;
     }
 
     public void FinishOrder(string orderName)
@@ -56,11 +56,8 @@ public class OrderTracker : Singleton<OrderTracker>
         // end
     }
 
-    public void StartGame()
-    {
-        currentCustomer = -1;
-        SpawnCustomer();
-    }
+    public void RingBell() => SpawnCustomer();
+
     [Button]
     public void SpawnCustomer()
     {
@@ -73,7 +70,6 @@ public class OrderTracker : Singleton<OrderTracker>
         customer.config = customersConfig;
         customer.myIndex = currentCustomer;
         seq.Append(newCustomer.transform.DOLocalMove(windowWalkUpLoc.transform.position, walkUpDuration));
-        seq.AppendCallback(customer.AvaliableToTakeOrder);
         seq.Play();
     }
 

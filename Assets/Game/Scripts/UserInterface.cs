@@ -12,6 +12,7 @@ using EMILtools.Core;
 
 public class UserInterface : MonoBehaviour
 {
+    [Required] public PlayerController _playerController;
     [SerializeField] public Canvas _uiCanvas;
     TextMeshProUGUI _newAddedText;
     public float _timer;
@@ -40,33 +41,32 @@ public class UserInterface : MonoBehaviour
         UpdateCookbook();
         _uiCookbook.SetActive(false);
         _pageLeftButton.SetActive(false);
-
-
     }
 
     void Update()
     {
-      if (Input.GetKeyDown(KeyCode.C))
-        {
-         ToggleCookbook();
-        }
+        if (Input.GetKeyDown(KeyCode.C))
+            ToggleCookbook();
+
     }
     public void ToggleCookbook()
     {  
-            if(! _bookHidden)
-            {
+        if(! _bookHidden)
+        {
             _uiCookbook.SetActive(false);
             _bookHidden = true;
             CursorEX.Set(false, CursorLockMode.Locked);
-            }
-            else
-            {
+            _playerController.mouseLookSettings.updateMouseLook = true;
+        }
+        else
+        {
             _uiCookbook.SetActive(true);
             _CurrentPages[_page].SetActive(false);
             _bookHidden = false;
             CursorEX.Set(true, CursorLockMode.Confined);
             _CurrentPages[_page].SetActive(true);
-            }
+            _playerController.mouseLookSettings.updateMouseLook = false;
+        }
 
     }
 

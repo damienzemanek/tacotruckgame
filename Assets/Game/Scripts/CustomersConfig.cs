@@ -1,8 +1,18 @@
-﻿using UnityEngine;
+﻿using System;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
+[Serializable]
 [CreateAssetMenu(menuName = "SO/Customers", fileName = "Customers")]
 public class CustomersConfig : ScriptableObject
 {
-    public string[] customers;
-    public string GetName(int index) => customers[index];
+    [Serializable]
+    public class CustomerData
+    {
+        public string name;
+        [Required] public PickupSO order;
+    }
+    
+    public CustomerData[] customers;
+    public string GetName(int index) => customers[index].name;
 }

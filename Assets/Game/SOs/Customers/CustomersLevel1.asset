@@ -13,7 +13,5 @@ MonoBehaviour:
   m_Name: CustomersLevel1
   m_EditorClassIdentifier: Assembly-CSharp::CustomersConfig
   customers:
-  - Bob
-  - Ronald
-  - Gilgamesh Eater of Civilian Populations
-  - Nancy
+  - name: 
+    order: {fileID: 11400000, guid: 661e24a8659d991459dffef4a4c61d70, type: 2}
