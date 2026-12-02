@@ -350,7 +350,7 @@ GameObject:
   - component: {fileID: 2012077444259161605}
   - component: {fileID: 5053540014382533887}
   m_Layer: 0
-  m_Name: Trashcan
+  m_Name: Pr_Trashcan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

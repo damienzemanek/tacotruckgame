@@ -1611,7 +1611,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1400
+  m_VersionIndex: 1412
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1731,7 +1731,6 @@ GameObject:
   - component: {fileID: 5618907140803247226}
   - component: {fileID: 207718001988042503}
   - component: {fileID: 496550523036036827}
-  - component: {fileID: 8018437528800360410}
   m_Layer: 0
   m_Name: tble
   m_TagString: Untagged
@@ -1811,13 +1810,46 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8018437528800360410
+--- !u!1 &3437326832608847474
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9081039561137705559}
+  - component: {fileID: 2438507089939317049}
+  - component: {fileID: 178667347892488307}
+  m_Layer: 0
+  m_Name: btmcol
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9081039561137705559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3437326832608847474}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.018585231, y: 0.393, z: -0.0114372615}
+  m_LocalScale: {x: 2.6459694, y: 1.4296335, z: 1.4296335}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1227132778702431659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2438507089939317049
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2667191277355280423}
+  m_GameObject: {fileID: 3437326832608847474}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -1830,8 +1862,78 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.9999996, y: 0.6196483, z: 1}
+  m_Center: {x: 0, y: -0.81783116, z: 0}
+--- !u!33 &178667347892488307
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3437326832608847474}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &3971063857767270459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 193349053161490583}
+  - component: {fileID: 2953924508865473028}
+  - component: {fileID: 4696045064328270168}
+  m_Layer: 0
+  m_Name: topcol
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &193349053161490583
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3971063857767270459}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.018585231, y: 0.393, z: -0.0114372615}
+  m_LocalScale: {x: 2.6459694, y: 1.4296335, z: 1.4296335}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1227132778702431659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2953924508865473028
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3971063857767270459}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9999996, y: 4.036662, z: 1}
+  m_Center: {x: 0, y: 1.7521058, z: 0}
+--- !u!33 &4696045064328270168
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3971063857767270459}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &5466469314160168310
 GameObject:
   m_ObjectHideFlags: 0
@@ -1867,7 +1969,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.036999997, y: 1.913}
+  m_AnchoredPosition: {x: -0.036999997, y: 1.999}
   m_SizeDelta: {x: 24.9869, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &850601902132900190
@@ -1966,8 +2068,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
-  m_fontSizeBase: 28
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2068,6 +2170,8 @@ Transform:
   - {fileID: 1391948894234897240}
   - {fileID: 1897995788678214145}
   - {fileID: 5618907140803247226}
+  - {fileID: 193349053161490583}
+  - {fileID: 9081039561137705559}
   m_Father: {fileID: 5663463992899412723}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7257929283900481480
@@ -2122,8 +2226,10 @@ MonoBehaviour:
   cookwareOutcome: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
   _cookwareSO: {fileID: 11400000, guid: 8e41468057e31954c84b9f4a2940fb47, type: 2}
   txt_infoText: {fileID: 5716157271329883899}
+  cookableTrait:
+    cookTimer: 0
+    cookTimeMax: 5
   meatEntryLoc: {fileID: 6598231553879650030}
-  meatUsageSpeed: 0.02
   hasMeatAlready: 0
   isMouseHeldAndMeatIsGrinding: 0
   resetting: 0
@@ -3145,7 +3251,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1087
+  m_VersionIndex: 1099
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []

@@ -16,6 +16,10 @@ public class Ingredient : MonoBehaviour
     public void OnCollisionEnter(Collision collision)
     {
         if (!collision.gameObject.TryGetComponent(out Ingredient collidedIngredient)) return;
+        
+        Debug.Log($"Ingredient A: {pickup._pickupSO.name} ({pickup._pickupSO.GetEntityId()})");
+        Debug.Log($"Ingredient B: {collidedIngredient.pickup._pickupSO.name} ({collidedIngredient.pickup._pickupSO.GetEntityId()})");
+        
         if (!PersistentConfigurationDataHolder.Instance.ingredientCombinationDb
                 .TryGetCombination(out var comb, pickup._pickupSO, collidedIngredient.pickup._pickupSO)) return;
         

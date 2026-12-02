@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bffe66d03006de24fb5e6571afe190be, type: 3}
   m_Name: Beef Taco
   m_EditorClassIdentifier: Assembly-CSharp::PickupSO
-  pickupName: Charred Slop
-  pickupPrompt: Pickup Charred Slop
+  pickupName: Beef Taco
+  pickupPrompt: Pickup Beef Taco
   isIngredient: 0
+  art: {fileID: 21300000, guid: 99b70ef2b0acc4c44a556d238188bef2, type: 3}
   Pr_pickup: {fileID: 3791436066758921260, guid: 927316a213592fa47a7fcd921d9b2f08, type: 3}
   ConsumableViaCookware: []

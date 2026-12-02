@@ -51,6 +51,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
   _pickupSO: {fileID: 11400000, guid: 44f53677c09846146ba4a29bd26f6adb, type: 2}
   _rb: {fileID: 5883922490443306399}
+  traits: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &5149591211623632389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,7 +166,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
