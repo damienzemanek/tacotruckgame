@@ -49,9 +49,22 @@ Prompt 2:
 The scriptable objects we use are the pickup objects that we have littered around the play area, and the cookware itself. These allow us to make progress on different combinations, as well as different objectives much faster than if we hard-coded them. In other words, it’s much more scalable. For example, the stove only works with the ground meat scriptable object, otherwise, the cooking process will fail.
 
 
-
 ### Damien Zemanek
-Damien did not do his part.
+
+Prompt 1:
+What I contributed:
+- Cookware Traits: I abstracted out cookware stats into a composable system. For instance instead of having Meat coupled with its cookability mutation affordance, Meat is composed with the Cookware Trait of `Cookable` that way I can easier-ly compose future cookware interactions with certain Ingredients
+- Pickup Changes: I changed `Grabber` to utilize a `Vector3.SmoothDamp` solution rather than a join based solution for holding objects. This was altered because of Playtester feedback as playtested said the Joint way felt too restrictive and finicky. I playtested this new `SmoothDamp` based solution and It already was feeling much better to playtesters.
+- Customer Initial Blockout: I started the `Cusomter.cs` script to manage individual customer's and their orders. This is hooked up to the `OrderTracker` as `Customers` will pull their configuration from their `SO` but their state from the `OrderTracker`. Basicaly `Cusotmer` serves as a state-based instance middleman for Orders, which are tied to the `OrderTracker`
+- Bell: I changed the ordering system that spawns the Customers to be bell based. Where the player must click a Bell to spawn the Customer. Rather than the customer auto spawning on startup. This change was made due to playtesting observations as playtesters continually missed the fact that there was even a customer present and clickable.
+What I need to Prioritize the rest of the quarter:
+- The Random Arrangement of the Cookware placements + I will likely add some sort of Combiner table to put more than 2 ingredients together (different form simple 1 to 1 combinations) 
+- I will arrangeize the: Stove, Meat Grinder, Fridge (Spawning Perishables), (Cupboard (spawning non perishables)), Trash can, Knifes Holder for the arranger to arrange. This should take around a week of time
+
+Prompt 2:
+Scriptable Objects are used via the Cookware, Customers, Ingredients, and IngredientCombinationDb. These will be used to quickly create content through the variability associated with tweaking values to compose variety in similarly systemized components. This allows me to create diverse arrangements of slightly altered items in order to gameplay in different axis like pacing, associated linear steps, and, thought processes of the player. `IngredientCombinationDb` stores combinations of items that when placed and collided with another produce a different item with the option to preserve one, both ore none of the items invovled in the combination. This is iterative because I could extend the behaviour fairly easiely to other items just by adding their referencfes to the DB and assigning an outcome. For Instance a Spoon + Cream Cheese could = Spoonful of creamcheese very easily with no alterations to the codebase. 
+Also for Customers I can easily associate an outcome pickup with them that they order and have their configurations propagate to the objectives in the `OrderTracker`'s check for correct items just from the SO inputs.
+
 
 ### Logan Kane
 Prompts for Milestone 2: Individual
