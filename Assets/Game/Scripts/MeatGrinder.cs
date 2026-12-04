@@ -5,19 +5,19 @@ using UnityEngine;
 public sealed class MeatGrinder : Cookware
 {
     public CookwareIngredientCombinationLoc meatEntryLoc;
+    public PickupSO groundMeatOutcome;
     public bool hasMeatAlready;
     public bool isMouseHeldAndMeatIsGrinding;
     public bool resetting;
 
     protected override void Awake()
     {
-        meatEntryLoc.onHasAllIngredients += PutMeatInGrinder;
         base.Awake();
+        meatEntryLoc.recipies[groundMeatOutcome].onHasAllIngredients += PutMeatInGrinder;
     }
 
     private void Start()
     {
-        cookableTrait = null;
         StopShowingInfoText();
     }
 
@@ -28,9 +28,6 @@ public sealed class MeatGrinder : Cookware
         hasMeatAlready = true;
         meatEntryLoc.hasAllIngredients = false;
         meatEntryLoc.SetPreventIngredientEntries(true);
-        cookableTrait = (CookableTrait)meatEntryLoc.ingredientProgress[0].ingredientGO.
-            Get<Ingredient>().pickup.traits
-            .Find(t => t.traitName == "Cookable");
         ShowInfoText("Ready!");
         Debug.Log("Meat Grinder: Put meat in grinder");
     }
@@ -80,15 +77,14 @@ public sealed class MeatGrinder : Cookware
 
     public override void ProduceOutcome()
     {
-        Instantiate(cookwareOutcome.Pr_pickup, cookwareOutcomeCreationPosition.position, Quaternion.identity);
+        Instantiate(groundMeatOutcome.Pr_pickup, cookwareOutcomeCreationPosition.position, Quaternion.identity);
         ResetProgress();
         isMouseHeldAndMeatIsGrinding = false;
         meatEntryLoc.SetPreventIngredientEntries(false);
         hasMeatAlready = false;
-        meatEntryLoc.ResetProgress();
+        meatEntryLoc.ResetAllProgress();
         meatEntryLoc.hasAllIngredients = false;
         resetting = true;
-        cookableTrait = null;
         InternlOnStopInteractMeatGrinder();
         Invoke(nameof(StopResetTime), 0.5f);
         Debug.Log("Meat Grinder: Produced meat");
