@@ -33,7 +33,7 @@ public class IngredientPlacementZone : MonoBehaviour
     {
         if (preventIngredientEntries) return;
         if (!other.TryGetComponent(out Ingredient ingredient)) return;
-        int index = Array.FindIndex(ingredientProgress, p => p.ingredient == ingredient.pickup._pickupSO);
+        int index = Array.FindIndex(ingredientProgress, p => p.ingredient == ingredient.pickup.pickupSO);
         if (index == -1)
         {
             // FOR LOGAN:
@@ -60,7 +60,7 @@ public class IngredientPlacementZone : MonoBehaviour
         enteredIndiceCache.Add((other, index)); 
         progress.hasIngredient = true;
  
-        Debug.Log("Entered " + ingredient.pickup._pickupSO.name);
+        Debug.Log("Entered " + ingredient.pickup.pickupSO.name);
         CheckHasAllIngredients();
         
     }

@@ -14,7 +14,6 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
     [Serializable, InlineProperty]
     public class CookwareRecipieProgress
     {
-        [ReadOnly] [UnityEngine.Range(0, 1)] public SliderWorld cookwareProgress;
         [SerializeField, ListDrawerSettings(ShowFoldout = false)] public List<IngredientCombinationProgression> ingredientProgress;
         [ReadOnly] [NonSerialized, ShowInInspector] public List<(Collider, int)> enteredIndiceCache = new();
         public Action onHasAllIngredients;
@@ -25,7 +24,7 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
     public class IngredientCombinationProgression
     {
         [Required] public PickupSO ingredient;
-        [ReadOnly] public GameObject ingredientGO;
+        [ReadOnly] public Pickup ingredientPickup;
         [ReadOnly] public bool hasIngredient;
     }
 
@@ -55,7 +54,7 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
 
         foreach (var recipie in recipies)
         {
-            var progression = recipie.Value.ingredientProgress.FirstOrDefault(p => p.ingredient == ingredient.pickup._pickupSO);
+            var progression = recipie.Value.ingredientProgress.FirstOrDefault(p => p.ingredient == ingredient.pickup.pickupSO);
             if (progression == null)
             {
                 _interfaceScript = _uiCanvas.GetComponent<UserInterface>();
@@ -65,7 +64,7 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
                 return;
             }
 
-            progression.ingredientGO = other.gameObject;
+            progression.ingredientPickup = other.gameObject.Get<Pickup>();
             recipie.Value.enteredIndiceCache.Add((other, recipie.Value.ingredientProgress.IndexOf(progression))); 
             progression.hasIngredient = true;
             CheckHasAllIngredients();
@@ -85,12 +84,10 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
                 foreach (var i in recipie.Value.ingredientProgress)
                 {
                     if (!i.ingredient.ConsumableViaCookware.Contains(cookwareParent._cookwareSO)) continue;
-                    i.ingredientGO.gameObject.SetActive(false);
+                    i.ingredientPickup.gameObject.SetActive(false);
                 }
             }
-            
         }
-        
     }
     
 
@@ -105,7 +102,7 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
                 if (collider != other) continue;
                 IngredientCombinationProgression progress = recipie.Value.ingredientProgress[index];
                 progress.hasIngredient = false;
-                progress.ingredientGO = null;
+                progress.ingredientPickup = null;
                 recipie.Value.enteredIndiceCache.Remove((collider, index));
                 Debug.Log("Exited " + progress.ingredient.Pr_pickup.name);
                 break;
@@ -129,7 +126,7 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
         
         foreach (var t in recipie.ingredientProgress)
         {
-            t.ingredientGO = null;
+            t.ingredientPickup = null;
             t.hasIngredient = false;
         }
         recipie.enteredIndiceCache.Clear();
@@ -141,7 +138,7 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
         {
             foreach (var t in r.Value.ingredientProgress)
             {
-                t.ingredientGO = null;
+                t.ingredientPickup = null;
                 t.hasIngredient = false;
             }
             r.Value.enteredIndiceCache.Clear();

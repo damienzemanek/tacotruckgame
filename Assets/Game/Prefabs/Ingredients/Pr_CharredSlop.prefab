@@ -49,8 +49,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0229263851d8ade4ba467677491548eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
-  _pickupSO: {fileID: 11400000, guid: 661e24a8659d991459dffef4a4c61d70, type: 2}
-  _rb: {fileID: 2095385247293829160}
+  pickupSO: {fileID: 11400000, guid: 661e24a8659d991459dffef4a4c61d70, type: 2}
+  rb: {fileID: 2095385247293829160}
   traits: []
   references:
     version: 2

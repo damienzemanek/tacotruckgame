@@ -7,12 +7,14 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using System.Linq;
+using EMILtools.Extensions;
 using static CookwareIngredientCombinationLoc;
 
 
 public abstract class Cookware : Interactible
 {
-    [ReadOnly] public float cookwareProgress => cookwareProgressSlider.value;
+    [ReadOnly] public List<PickupTrait> cache_traitsToModify = new();
     [SerializeField, Required] protected Transform cookwareOutcomeCreationPosition;
     [SerializeField, Required] public CookwareSO _cookwareSO;
     [SerializeField] public TextMeshPro txt_infoText;
@@ -21,46 +23,55 @@ public abstract class Cookware : Interactible
     {
         _gameObject = gameObject,
         interactionPrompt = _cookwareSO.cookwarePrompt,
-        _interactor = withInteractor,
+        interactor = withInteractor,
     };
     
-    protected override void Awake()
+    public void ReCacheTraitsWithOutcomeForIngredient<TTrait>(
+        CookwareIngredientCombinationLoc entryLoc,
+        PickupSO outcomeKey,
+        PickupSO searchForIngredient)
+    where TTrait : PickupTrait
     {
-        base.Awake(); 
-        ResetProgress();
-    }
-
-
-    public override bool OnInteract(InteractionEventCtx ctx)
-    {
-        //Debug.Log("[COOKWARE]: OnInteract Called");
-        base.OnInteract(ctx);
-        return true;
+        // cache the traits of the meat
+        var progression = entryLoc.recipies[outcomeKey].ingredientProgress
+            .FirstOrDefault(i => i.ingredient == searchForIngredient);
+        if (progression == null)
+        {
+            Debug.LogWarning("No Progression Found when searching for ingredient: " + searchForIngredient.pickupName);
+            return;
+        }
+        
+        cache_traitsToModify = progression
+            .ingredientPickup.traits
+            .Where(t => t.traitName == nameof(TTrait))
+            .ToList();
+        
+        if(cache_traitsToModify.IsEmpty()) 
+            Debug.LogError($"Recache: Did not find any Traits ({nameof(TTrait)} for outcomeKey {outcomeKey.pickupName})");
     }
     
-    
-    public void ProgressCookwareLinear(CookwareRecipieProgress receipieProg)
-    {
-        receipieProg
-        foreach (var p in receipieProg)
-        {
-            p.cookTimer -= Time.deltaTime;
-            ..SetSlider(p.perc01);
-            if (!cookwareProgressSlider.IsEmpty) continue;
-            ProduceOutcome();
-        }
-    }
-
-    public bool ProgressCookwareDelayedOutcome(List<Progressable> progressables)
-    {
-        foreach (var p in progressables)
-        {
-            p.cookTimer -= Time.deltaTime;
-            cookwareProgressSlider.SetSlider(p.perc01);
-            if (!cookwareProgressSlider.IsEmpty) return false;
-            return true;
-        }
-    }
+    // public void ProgressCookwareLinear(CookwareRecipieProgress receipieProg)
+    // {
+    //
+    //     foreach (var p in receipieProg)
+    //     {
+    //         p.cookTimer -= Time.deltaTime;
+    //         ..SetSlider(p.perc01);
+    //         if (!cookwareProgressSlider.IsEmpty) continue;
+    //         ProduceOutcome();
+    //     }
+    // }
+    //
+    // public bool ProgressCookwareDelayedOutcome(List<Progressable> progressables)
+    // {
+    //     foreach (var p in progressables)
+    //     {
+    //         p.cookTimer -= Time.deltaTime;
+    //         cookwareProgressSlider.SetSlider(p.perc01);
+    //         if (!cookwareProgressSlider.IsEmpty) return false;
+    //         return true;
+    //     }
+    // }
 
     public void ShowInfoText(string txt)
     {

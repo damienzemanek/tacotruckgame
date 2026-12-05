@@ -1,8 +1,10 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class SliderWorld : MonoBehaviour
 {
+    public TextMeshPro optLabel;
     [Range(0, 1)] public float value = 1;
     public float xPosEmpty;
     public float xPosFull;
@@ -10,6 +12,9 @@ public class SliderWorld : MonoBehaviour
     public float xScaleFull;
     public Transform go_Slider;
 
+    public void SetText(string value)
+     => optLabel.text = value;
+    
     public void MutateValue(float by)
     {
         value = Mathf.Clamp01(value + by);

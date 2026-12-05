@@ -1,11 +1,14 @@
 ﻿using System;
+using System.Linq;
 using EMILtools.Extensions;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public sealed class MeatGrinder : Cookware
 {
-    public CookwareIngredientCombinationLoc meatEntryLoc;
-    public PickupSO groundMeatOutcome;
+    [Required] public CookwareIngredientCombinationLoc meatEntryLoc;
+    [Required] public PickupSO groundMeatOutcome;
+    [Required] public PickupSO regularMeatTargetIngredient;
     public bool hasMeatAlready;
     public bool isMouseHeldAndMeatIsGrinding;
     public bool resetting;
@@ -24,7 +27,7 @@ public sealed class MeatGrinder : Cookware
     public void PutMeatInGrinder()
     {
         if (resetting) return;
-        ResetProgress();
+        //ResetProgress();
         hasMeatAlready = true;
         meatEntryLoc.hasAllIngredients = false;
         meatEntryLoc.SetPreventIngredientEntries(true);
@@ -33,41 +36,46 @@ public sealed class MeatGrinder : Cookware
     }
     
     public void StopResetTime() => resetting = false;
-    
 
-    // Meat Grinder: GRINDS THE MEAT
-    // CALLED IN FIXED TIME POLL
-    void FixedUpdate()
+    public override bool OnStartInteract(InteractionEventCtx ctx)
     {
-        if (!hasMeatAlready) return;
-        if (!isMouseHeldAndMeatIsGrinding) return;
-        if (resetting) return;
-        ProgressCookwareLinear();
-        Debug.Log("Meat Grinder: Meat Remaining: " + cookwareProgress);
-    }
-
-    public override bool OnInteract(InteractionEventCtx ctx)
-    {
-        if (resetting) return false;
+        // gc & debug
+        if (resetting) return false; 
         Debug.Log("Meat Grinder: Started using");
-        base.OnInteract(ctx);
+        
         isMouseHeldAndMeatIsGrinding = true;
-        cookwareProgressSlider.gameObject.SetActive(hasMeatAlready);
         StopShowingInfoText();
+        
+        ReCacheTraitsWithOutcomeForIngredient<Progressable>(meatEntryLoc, groundMeatOutcome, regularMeatTargetIngredient);
         return true;
     }
 
+    public override bool OnHoldInteract(InteractionEventCtx ctx)
+    {
+        Debug.Log("Meat Grinder: OnHold interact");
+        if (cache_traitsToModify.IsEmpty())
+        {
+            Debug.LogWarning("MeatGrinder: Did not find any meat to modify traits on");
+            return false;
+        }
+        cache_traitsToModify?.ForEach(t => t.OnHoldInteract(ProduceOutcome));
+        return base.OnHoldInteract(ctx);
+    }
+    
+    
     public override bool OnStopInteract(InteractionEventCtx ctx)
     {
         InternlOnStopInteractMeatGrinder();
+        
+        Debug.Log("Meat Grinder: Stopped using");
         return base.OnStopInteract(ctx);
     }
 
+
     void InternlOnStopInteractMeatGrinder()
     {
-        Debug.Log("Meat Grinder: Stopped using");
         isMouseHeldAndMeatIsGrinding = false;
-        cookwareProgressSlider.gameObject.SetActive(false);
+        //cookwareProgressSlider.gameObject.SetActive(false);
         if(hasMeatAlready)
             ShowInfoText("Ready!");
         else
@@ -78,7 +86,7 @@ public sealed class MeatGrinder : Cookware
     public override void ProduceOutcome()
     {
         Instantiate(groundMeatOutcome.Pr_pickup, cookwareOutcomeCreationPosition.position, Quaternion.identity);
-        ResetProgress();
+        //ResetProgress();
         isMouseHeldAndMeatIsGrinding = false;
         meatEntryLoc.SetPreventIngredientEntries(false);
         hasMeatAlready = false;

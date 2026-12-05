@@ -16,6 +16,7 @@ public class Interactor : MonoBehaviour
 
     public bool holdingDownMouse;
     public Publisher<InteractionEventCtx> OnStartInteraction = new();
+    public Publisher<InteractionEventCtx> OnHoldInteraction = new();
     public Publisher<InteractionEventCtx> OnStopInteraction = new();
 
     
@@ -26,58 +27,62 @@ public class Interactor : MonoBehaviour
         CheckStopInteraction();
     }
 
+    Interactible cachedInteractible;
     void CheckInteraction()
     {
         // Defence and Setup Mutations
         Debug.DrawRay(_camera.transform.position, _camera.transform.forward, Color.red);
         _textbox.gameObject.SetActive(false);
         
+        // raycast hit
         if (!Physics.Raycast(_camera.transform.position, _camera.transform.forward, out RaycastHit hit, _interactDistance, interactionMask))
-            return;
-        if (!hit.collider.gameObject.TryGetComponent<Interactible>(out var interactible)) return;
-        
-        var ctx = interactible.GetInteractionCtx(withInteractor: this);
-        
-        if(!holdingDownMouse) _textbox.gameObject.SetActive(true);
-        
-        _textbox.SetText(ctx.interactionPrompt); //All Interactables Have interaction prompts, all interactables get it from different places
-        
-        if (!Input.GetMouseButtonDown(0)) return;
-        
-        OnStartInteraction.Add(interactible.SubOnInteract);
-        OnStopInteraction.Add(interactible.SubOnStopInteract);
-        OnStartInteraction.Publish(ctx);
-        holdingDownMouse = true;
-        
-        Debug.Log("Interactor: Started interacting with " + (interactible));
-        
-        switch (interactible) //All interactables have different mutations
         {
-            case Pickup pickup: 
-                Debug.Log("Interactor: Pickup Interaction");
+            cachedInteractible = null;
+            return;
+        }
+        
+        // hit an interactable
+        if (!hit.collider.gameObject.TryGetComponent(out cachedInteractible) || cachedInteractible == null) return;
+        
+        // generate interaction ctx
+        var ctx = cachedInteractible.GetInteractionCtx(withInteractor: this);
+        
+        // interaction prompt functionality : All Interactables Have interaction prompts, all interactables get it from different places
+        if(!holdingDownMouse) 
+        {
+            _textbox.gameObject.SetActive(true);
+            _textbox.SetText(ctx.interactionPrompt); 
+        }
+        
+        TryInteract(cachedInteractible, ctx);
+    }
 
-                
-                grabber.Grab(pickup._rb);
-                pickup._rb.ResetVel3D();
-                break;
-            case Cookware cookware:  
-                Debug.Log("Interactor: Cookware Interaction");
-                
-                
-                break;
-            default:
-                Debug.LogError($"No matching interaction type: {interactible.GetType().Name}");
-                break;
-
+    public void TryInteract(Interactible interactible, InteractionEventCtx ctx)
+    {
+        if (Input.GetMouseButton(0) && holdingDownMouse)
+        {
+            OnHoldInteraction.Publish(ctx);
+            Debug.Log("Interactor: Mouse Held");
+        }
+        
+        if (Input.GetMouseButtonDown(0))
+        {
+            OnStartInteraction.Add(interactible.SubOnInteract);
+            OnHoldInteraction.Add(interactible.SubOnHoldInteract);
+            OnStopInteraction.Add(interactible.SubOnStopInteract);
+            OnStartInteraction.Publish(ctx);
+            holdingDownMouse = true;
+            Debug.Log("Interactor: Mouse Down");
         }
     }
 
     void CheckStopInteraction()
     {
         if(!Input.GetMouseButtonUp(0)) return;
+        
         grabber.StopGrab();
         holdingDownMouse = false;
-        OnStopInteraction.Publish(new() { _interactor = this}); // struct so not expensive
+        OnStopInteraction.Publish(new() { interactor = this}); // struct so not expensive
     }
         
 }

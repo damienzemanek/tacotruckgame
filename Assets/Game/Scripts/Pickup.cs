@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class Pickup : Interactible
 {
-    public PickupSO _pickupSO;
-    public Rigidbody _rb;
+    public PickupSO pickupSO;
+    public Rigidbody rb;
     [SerializeReference] public List<PickupTrait> traits = new();
 
     private void OnEnable()
@@ -19,41 +19,75 @@ public class Pickup : Interactible
     public override InteractionEventCtx GetInteractionCtx(Interactor withInteractor) => new()
     {
         _gameObject = gameObject,
-        interactionPrompt = _pickupSO.pickupPrompt,
-        _interactor = withInteractor,
+        interactionPrompt = pickupSO.pickupPrompt,
+        interactor = withInteractor,
     };
 
-    public override bool OnInteract(InteractionEventCtx ctx)
+    public override bool OnStartInteract(InteractionEventCtx ctx)
     {
         Debug.Log("[PICKUP]: OnInteract Called");
-        return base.OnInteract(ctx); // No op
+        ctx.interactor.grabber.Grab(rb);
+        rb.ResetVel3D();
+        return base.OnStartInteract(ctx); // No op
     }
+    
 }
 
 
 [Serializable]
 public abstract class PickupTrait
 {
-    public abstract string traitName { get; }
+    public string traitName => GetType().Name;
     public abstract void ResetTrait();
+    public virtual void OnStartInteract(Action cb = null) { }
+    public virtual void OnHoldInteract(Action cb = null) { }
+    public virtual void OnStopInteract(Action cb = null) { }
 }
 
 
 [Serializable]
 public class Progressable : PickupTrait
 {
-    public override string traitName => "Progressable";
-    public float cookTimer = 0;
+    public float cookTimer = 5;
     public float cookTimeMax = 5f;
+    public bool reached = false;
     public float perc01 =>  cookTimer / cookTimeMax;
-    public override void ResetTrait() => cookTimer = cookTimeMax;
+
+    public override void ResetTrait()
+    {
+        cookTimer = cookTimeMax;
+        reached = false;
+    }
+
+    public override void OnHoldInteract(Action cb = null)
+    {
+        if (reached) return;
+        cookTimer -= Time.deltaTime;
+        if (cookTimer <= 0)
+        {
+            reached = true;
+            cb?.Invoke();
+        }
+    }
 }
 
 [Serializable]
 public class BurnableTrait : PickupTrait
 {
-    public override string traitName => "Burnable";
     public float burnTimer = 0;
     public float burnMaxTime = 10f;
+    public bool burned;
     public override void ResetTrait() => burnTimer = burnMaxTime;
+
+    public override void OnHoldInteract(Action cb = null)
+    {
+        if (burned) return;
+        burnTimer -= Time.deltaTime;
+        if (burnTimer <= burnMaxTime)
+        {
+            burned = true;
+            cb?.Invoke();
+        }
+        
+    }
 }

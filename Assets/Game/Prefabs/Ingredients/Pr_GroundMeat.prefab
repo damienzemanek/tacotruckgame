@@ -49,11 +49,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0229263851d8ade4ba467677491548eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
-  _pickupSO: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
-  _rb: {fileID: 2274258201080199909}
+  pickupSO: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
+  rb: {fileID: 2274258201080199909}
   traits:
   - rid: 3631615914333962496
-  - rid: 3631615914333962500
+  - rid: 7064613010749259884
   references:
     version: 2
     RefIds:
@@ -61,12 +61,14 @@ MonoBehaviour:
       type: {class: BurnableTrait, ns: , asm: Assembly-CSharp}
       data:
         burnTimer: 0
-        burnMaxTime: 10
-    - rid: 3631615914333962500
-      type: {class: CookableTrait, ns: , asm: Assembly-CSharp}
+        burnMaxTime: 5
+        burned: 0
+    - rid: 7064613010749259884
+      type: {class: Progressable, ns: , asm: Assembly-CSharp}
       data:
         cookTimer: 0
         cookTimeMax: 5
+        reached: 0
 --- !u!114 &2727180109390103545
 MonoBehaviour:
   m_ObjectHideFlags: 0
