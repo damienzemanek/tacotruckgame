@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -9,6 +10,9 @@ using UnityEngine;
 /// </summary>
 public class Stove : Cookware
 {
+    public List<Progressable> cache_groundMeatToCook = new();
+    public List<BurnableTrait> cache_groundMeatToBurn = new();
+    
     [ReadOnly] public Ingredient itemOnStove;
     [Required] public CookwareIngredientCombinationLoc stoveEntryLoc;
     
@@ -84,33 +88,41 @@ public class Stove : Cookware
         if (!isCooking) return;
         if (resetting) return;
         
-        foreach (var trait in cache_traitsToModify)
-            trait.OnHoldInteract();
+        foreach (var cookable in cache_groundMeatToCook)
+            cookable.OnHoldInteract(StartToBurn);
+
+        foreach (var burnable in cache_groundMeatToBurn)
+        {
+            Debug.Log("burning");
+            burnable.OnHoldInteract();
+        }
         
         // if (!isCooked) return;
-        //
         // transientOutcome = cookedMeatOutcomeKey;
         // cachedToDeleteItemOnStove = itemOnStove.gameObject;
         // //cookwareProgressSlider.gameObject.SetActive(false);
         // ShowInfoText("Food Burning!");
     }
 
+    void StartToBurn()
+    {
+        Debug.Log("Started to Burn");
+        
+        CacheTraitsWithOutcomeForIngredient(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, out cache_groundMeatToBurn);
+    }
 
+    void Burn()
+    {
+        
+    }
+    
 
     public override bool OnStartInteract(InteractionEventCtx ctx)
     {
-        base.OnStartInteract(ctx);
-        
-        ReCacheTraitsWithOutcomeForIngredient<Progressable>(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient);
+        CacheTraitsWithOutcomeForIngredient(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, out cache_groundMeatToCook);
         StartStove();
         
         return true;
-    }
-    
-    public override bool OnStopInteract(InteractionEventCtx ctx)
-    {
-        
-        return base.OnStopInteract(ctx);
     }
 
     public override void ProduceOutcome()

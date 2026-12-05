@@ -1,0 +1,173 @@
+warning: in the working copy of 'Assets/Game/Prefabs/Cooking Stations/Pr_Stove.prefab', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Game/Scenes/CookwareRework.unity', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Assets/Game/Scenes/LevelBlockoutCopy.unity', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/Assets/Game/Prefabs/Cooking Stations/Pr_Stove.prefab b/Assets/Game/Prefabs/Cooking Stations/Pr_Stove.prefab[m
+[1mindex b11d350..36b652a 100644[m
+[1m--- a/Assets/Game/Prefabs/Cooking Stations/Pr_Stove.prefab[m	
+[1m+++ b/Assets/Game/Prefabs/Cooking Stations/Pr_Stove.prefab[m	
+[36m@@ -217,7 +217,6 @@[m [mTransform:[m
+   - {fileID: 5867206280417177264}[m
+   - {fileID: 7657916002187929894}[m
+   - {fileID: 2770809036090786449}[m
+[31m-  - {fileID: 499517404289194389}[m
+   - {fileID: 3736895231477439395}[m
+   - {fileID: 6442040663282682119}[m
+   - {fileID: 2884237421528160406}[m
+[36m@@ -472,10 +471,9 @@[m [mMonoBehaviour:[m
+   preventIngredientEntries: 0[m
+   hasAllIngredients: 0[m
+   cookwareParent: {fileID: 5562854637154186907}[m
+[31m-  ingredientProgress:[m
+[31m-  - ingredient: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}[m
+[31m-    ingredientGO: {fileID: 0}[m
+[31m-    hasIngredient: 0[m
+[32m+[m[32m  recipies:[m
+[32m+[m[32m    _serializedList: [][m
+[32m+[m[32m  Pr_ProgressableSlider: {fileID: 0}[m
+ --- !u!1 &4646846014493054538[m
+ GameObject:[m
+   m_ObjectHideFlags: 0[m
+[36m@@ -1219,28 +1217,19 @@[m [mMonoBehaviour:[m
+   m_Script: {fileID: 11500000, guid: c28f4b879bdd0fe4f85572e9b02ac28a, type: 3}[m
+   m_Name: [m
+   m_EditorClassIdentifier: Assembly-CSharp::Stove[m
+[31m-  cookwareProgressSlider: {fileID: 2037989788334835007}[m
+   cookwareOutcomeCreationPosition: {fileID: 1830737615446166996}[m
+[31m-  cookwareOutcome: {fileID: 11400000, guid: 44f53677c09846146ba4a29bd26f6adb, type: 2}[m
+   _cookwareSO: {fileID: 11400000, guid: 0c5fd7175f5682b4cb88b340394a94f6, type: 2}[m
+   txt_infoText: {fileID: 2449690309990516356}[m
+[31m-  cookableTrait:[m
+[31m-    cookTimer: 0[m
+[31m-    cookTimeMax: 5[m
+   itemOnStove: {fileID: 0}[m
+   stoveEntryLoc: {fileID: 3632189770186935673}[m
+[32m+[m[32m  targetProgressionIngredient: {fileID: 0}[m
+[32m+[m[32m  transientOutcome: {fileID: 0}[m
+[32m+[m[32m  cookedMeatOutcomeKey: {fileID: 0}[m
+   burntFoodOutcome: {fileID: 11400000, guid: 661e24a8659d991459dffef4a4c61d70, type: 2}[m
+   go_FireEff: {fileID: 7605398009670692148}[m
+   isCooked: 0[m
+   isCooking: 0[m
+   resetting: 0[m
+[31m-  burntTraitReference:[m
+[31m-    rid: -2[m
+[31m-  references:[m
+[31m-    version: 2[m
+[31m-    RefIds:[m
+[31m-    - rid: -2[m
+[31m-      type: {class: , ns: , asm: }[m
+ --- !u!33 &1196187184877668107[m
+ MeshFilter:[m
+   m_ObjectHideFlags: 0[m
+[36m@@ -1809,7 +1798,8 @@[m [mTransform:[m
+   m_LocalPosition: {x: -0.2559399, y: 0.120000064, z: -0.42377007}[m
+   m_LocalScale: {x: 0.46444497, y: 0.0666014, z: 0.46444497}[m
+   m_ConstrainProportionsScale: 0[m
+[31m-  m_Children: [][m
+[32m+[m[32m  m_Children:[m
+[32m+[m[32m  - {fileID: 499517404289194389}[m
+   m_Father: {fileID: 8524533472406539570}[m
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}[m
+ --- !u!33 &7455691529206277606[m
+[36m@@ -1975,6 +1965,7 @@[m [mMonoBehaviour:[m
+   m_Script: {fileID: 11500000, guid: abc4c859c858f074c9aa05de6e1e479d, type: 3}[m
+   m_Name: [m
+   m_EditorClassIdentifier: Assembly-CSharp::SliderWorld[m
+[32m+[m[32m  optLabel: {fileID: 0}[m
+   value: 1[m
+   xPosEmpty: 0.5[m
+   xPosFull: 0[m
+[36m@@ -2099,31 +2090,31 @@[m [mPrefabInstance:[m
+   serializedVersion: 2[m
+   m_Modification:[m
+     serializedVersion: 3[m
+[31m-    m_TransformParent: {fileID: 8524533472406539570}[m
+[32m+[m[32m    m_TransformParent: {fileID: 2770809036090786449}[m
+     m_Modifications:[m
+     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}[m
+       propertyPath: m_LocalScale.x[m
+[31m-      value: 0.062168516[m
+[32m+[m[32m      value: 0.1338555[m
+       objectReference: {fileID: 0}[m
+     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}[m
+       propertyPath: m_LocalScale.y[m
+[31m-      value: 0.062168516[m
+[32m+[m[32m      value: 0.9334416[m
+       objectReference: {fileID: 0}[m
+     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}[m
+       propertyPath: m_LocalScale.z[m
+[31m-      value: 0.062168516[m
+[32m+[m[32m      value: 0.1338555[m
+       objectReference: {fileID: 0}[m
+     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}[m
+       propertyPath: m_LocalPosition.x[m
+[31m-      value: -0.25501102[m
+[32m+[m[32m      value: 0.0019998476[m
+       objectReference: {fileID: 0}[m
+     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}[m
+       propertyPath: m_LocalPosition.y[m
+[31m-      value: 0.12732619[m
+[32m+[m[32m      value: 0.110000476[m
+       objectReference: {fileID: 0}[m
+     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}[m
+       propertyPath: m_LocalPosition.z[m
+[31m-      value: -0.43305898[m
+[32m+[m[32m      value: -0.020001557[m
+       objectReference: {fileID: 0}[m
+     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}[m
+       propertyPath: m_LocalRotation.w[m
+[1mdiff --git a/Assets/Game/Scenes/CookwareRework.unity b/Assets/Game/Scenes/CookwareRework.unity[m
+[1mindex 1195af7..1f779b2 100644[m
+[1m--- a/Assets/Game/Scenes/CookwareRework.unity[m
+[1m+++ b/Assets/Game/Scenes/CookwareRework.unity[m
+[36m@@ -2504,6 +2504,118 @@[m [mTransform:[m
+   - {fileID: 5663463993745158902}[m
+   m_Father: {fileID: 0}[m
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}[m
+[32m+[m[32m--- !u!1 &291030035[m
+[32m+[m[32mGameObject:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  serializedVersion: 6[m
+[32m+[m[32m  m_Component:[m
+[32m+[m[32m  - component: {fileID: 291030036}[m
+[32m+[m[32m  - component: {fileID: 291030039}[m
+[32m+[m[32m  - component: {fileID: 291030038}[m
+[32m+[m[32m  - component: {fileID: 291030037}[m
+[32m+[m[32m  m_Layer: 0[m
+[32m+[m[32m  m_Name: Cube (10)[m
+[32m+[m[32m  m_TagString: Untagged[m
+[32m+[m[32m  m_Icon: {fileID: 0}[m
+[32m+[m[32m  m_NavMeshLayer: 0[m
+[32m+[m[32m  m_StaticEditorFlags: 0[m
+[32m+[m[32m  m_IsActive: 1[m
+[32m+[m[32m--- !u!4 &291030036[m
+[32m+[m[32mTransform:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  m_GameObject: {fileID: 291030035}[m
+[32m+[m[32m  serializedVersion: 2[m
+[32m+[m[32m  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}[m
+[32m+[m[32m  m_LocalPosition: {x: -0.5968362, y: 0.79116964, z: 0.0010901242}[m
+[32m+[m[32m  m_LocalScale: {x: 1.1723282, y: 2.8182216, z: 0.08734085}[m
+[32m+[m[32m  m_ConstrainProportionsScale: 0[m
+[32m+[m[32m  m_Children: [][m
+[32m+[m[32m  m_Father: {fileID: 1283203845}[m
+[32m+[m[32m  m_LocalEulerAnglesHint: {x: 0, y: 52.128, z: 0}[m
+[32m+[m[32m--- !u!65 &291030037[m
+[32m+[m[32mBoxCollider:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  m_GameObject: {fileID: 291030035}[m
+[32m+[m[32m  m_Material: {fileID: 0}[m
+[32m+[m[32m  m_IncludeLayers:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Bits: 0[m
+[32m+[m[32m  m_ExcludeLayers:[m
+[32m+[m[32m    serializedVersion: 2[m

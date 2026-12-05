@@ -217,7 +217,6 @@ Transform:
   - {fileID: 5867206280417177264}
   - {fileID: 7657916002187929894}
   - {fileID: 2770809036090786449}
-  - {fileID: 499517404289194389}
   - {fileID: 3736895231477439395}
   - {fileID: 6442040663282682119}
   - {fileID: 2884237421528160406}
@@ -472,10 +471,9 @@ MonoBehaviour:
   preventIngredientEntries: 0
   hasAllIngredients: 0
   cookwareParent: {fileID: 5562854637154186907}
-  ingredientProgress:
-  - ingredient: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
-    ingredientGO: {fileID: 0}
-    hasIngredient: 0
+  recipies:
+    _serializedList: []
+  Pr_ProgressableSlider: {fileID: 0}
 --- !u!1 &4646846014493054538
 GameObject:
   m_ObjectHideFlags: 0
@@ -1219,28 +1217,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c28f4b879bdd0fe4f85572e9b02ac28a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stove
-  cookwareProgressSlider: {fileID: 2037989788334835007}
   cookwareOutcomeCreationPosition: {fileID: 1830737615446166996}
-  cookwareOutcome: {fileID: 11400000, guid: 44f53677c09846146ba4a29bd26f6adb, type: 2}
   _cookwareSO: {fileID: 11400000, guid: 0c5fd7175f5682b4cb88b340394a94f6, type: 2}
   txt_infoText: {fileID: 2449690309990516356}
-  cookableTrait:
-    cookTimer: 0
-    cookTimeMax: 5
   itemOnStove: {fileID: 0}
   stoveEntryLoc: {fileID: 3632189770186935673}
+  targetProgressionIngredient: {fileID: 0}
+  transientOutcome: {fileID: 0}
+  cookedMeatOutcomeKey: {fileID: 0}
   burntFoodOutcome: {fileID: 11400000, guid: 661e24a8659d991459dffef4a4c61d70, type: 2}
   go_FireEff: {fileID: 7605398009670692148}
   isCooked: 0
   isCooking: 0
   resetting: 0
-  burntTraitReference:
-    rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
 --- !u!33 &1196187184877668107
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1809,7 +1798,8 @@ Transform:
   m_LocalPosition: {x: -0.2559399, y: 0.120000064, z: -0.42377007}
   m_LocalScale: {x: 0.46444497, y: 0.0666014, z: 0.46444497}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 499517404289194389}
   m_Father: {fileID: 8524533472406539570}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7455691529206277606
@@ -1975,6 +1965,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abc4c859c858f074c9aa05de6e1e479d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderWorld
+  optLabel: {fileID: 0}
   value: 1
   xPosEmpty: 0.5
   xPosFull: 0
@@ -2099,31 +2090,31 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 8524533472406539570}
+    m_TransformParent: {fileID: 2770809036090786449}
     m_Modifications:
     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.062168516
+      value: 0.1338555
       objectReference: {fileID: 0}
     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.062168516
+      value: 0.9334416
       objectReference: {fileID: 0}
     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.062168516
+      value: 0.1338555
       objectReference: {fileID: 0}
     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.25501102
+      value: 0.0019998476
       objectReference: {fileID: 0}
     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.12732619
+      value: 0.110000476
       objectReference: {fileID: 0}
     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.43305898
+      value: -0.020001557
       objectReference: {fileID: 0}
     - target: {fileID: 3559932527940391457, guid: af0d06ad2f476cc43be23ac0f464a510, type: 3}
       propertyPath: m_LocalRotation.w

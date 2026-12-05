@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
@@ -6,6 +7,7 @@ using UnityEngine;
 
 public sealed class MeatGrinder : Cookware
 {
+    public List<Progressable> cache_meatsToGrind = new();
     [Required] public CookwareIngredientCombinationLoc meatEntryLoc;
     [Required] public PickupSO groundMeatOutcome;
     [Required] public PickupSO regularMeatTargetIngredient;
@@ -46,19 +48,19 @@ public sealed class MeatGrinder : Cookware
         isMouseHeldAndMeatIsGrinding = true;
         StopShowingInfoText();
         
-        ReCacheTraitsWithOutcomeForIngredient<Progressable>(meatEntryLoc, groundMeatOutcome, regularMeatTargetIngredient);
+        CacheTraitsWithOutcomeForIngredient(meatEntryLoc, groundMeatOutcome, regularMeatTargetIngredient, out cache_meatsToGrind);
         return true;
     }
 
     public override bool OnHoldInteract(InteractionEventCtx ctx)
     {
         Debug.Log("Meat Grinder: OnHold interact");
-        if (cache_traitsToModify.IsEmpty())
+        if (cache_meatsToGrind.IsEmpty())
         {
             Debug.LogWarning("MeatGrinder: Did not find any meat to modify traits on");
             return false;
         }
-        cache_traitsToModify?.ForEach(t => t.OnHoldInteract(ProduceOutcome));
+        cache_meatsToGrind?.ForEach(t => t.OnHoldInteract(ProduceOutcome));
         return base.OnHoldInteract(ctx);
     }
     

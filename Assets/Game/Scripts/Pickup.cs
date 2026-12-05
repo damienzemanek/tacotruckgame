@@ -83,7 +83,7 @@ public class BurnableTrait : PickupTrait
     {
         if (burned) return;
         burnTimer -= Time.deltaTime;
-        if (burnTimer <= burnMaxTime)
+        if (burnTimer <= 0f)
         {
             burned = true;
             cb?.Invoke();

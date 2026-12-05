@@ -14,7 +14,6 @@ using static CookwareIngredientCombinationLoc;
 
 public abstract class Cookware : Interactible
 {
-    [ReadOnly] public List<PickupTrait> cache_traitsToModify = new();
     [SerializeField, Required] protected Transform cookwareOutcomeCreationPosition;
     [SerializeField, Required] public CookwareSO _cookwareSO;
     [SerializeField] public TextMeshPro txt_infoText;
@@ -26,28 +25,31 @@ public abstract class Cookware : Interactible
         interactor = withInteractor,
     };
     
-    public void ReCacheTraitsWithOutcomeForIngredient<TTrait>(
+    public bool CacheTraitsWithOutcomeForIngredient<TTrait>(
         CookwareIngredientCombinationLoc entryLoc,
         PickupSO outcomeKey,
-        PickupSO searchForIngredient)
+        PickupSO searchForIngredient, 
+        out List<TTrait> cache_traitsToModify)
     where TTrait : PickupTrait
     {
+        cache_traitsToModify = null;
+        
         // cache the traits of the meat
         var progression = entryLoc.recipies[outcomeKey].ingredientProgress
             .FirstOrDefault(i => i.ingredient == searchForIngredient);
-        if (progression == null)
-        {
-            Debug.LogWarning("No Progression Found when searching for ingredient: " + searchForIngredient.pickupName);
-            return;
-        }
         
+        if (progression == null) 
+            { Debug.LogWarning("No Progression Found when searching for ingredient: " + searchForIngredient.pickupName); return false; }
+
         cache_traitsToModify = progression
             .ingredientPickup.traits
-            .Where(t => t.traitName == nameof(TTrait))
+            .OfType<TTrait>()
             .ToList();
-        
-        if(cache_traitsToModify.IsEmpty()) 
-            Debug.LogError($"Recache: Did not find any Traits ({nameof(TTrait)} for outcomeKey {outcomeKey.pickupName})");
+
+        if (cache_traitsToModify.IsEmpty())
+            { Debug.LogError($"Recache: Did not find any Traits ({nameof(TTrait)} for outcomeKey {outcomeKey.pickupName})"); return false; }
+
+        return true;
     }
     
     // public void ProgressCookwareLinear(CookwareRecipieProgress receipieProg)
