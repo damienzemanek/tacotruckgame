@@ -117,6 +117,3 @@ Cite any open-source assets here. Put them in a LIST, and use correctly formatte
 - [Ground Beef Img](https://hare-today.com/product/raw_ground/boneless_ground_beef_)
 - [Beef Img](https://hare-today.com/product/raw_ground/boneless_ground_beef_)
 - [Burnt Food](https://www.linkedin.com/pulse/frequently-burned-food-restaurant-kitchens-michael-niksic/)
-- [Tortilla Img] (https://www.istockphoto.com/photo/piadina-round-italian-tortilla-gm472173464-63224339?phrase=tortilla%20&searchscope=image%2Cfilm)
-- [Taco Img] (https://www.istockphoto.com/photo/isolated-delicious-taco-with-meat-cheese-and-vegetables-gm2211945270-628905145?phrase=taco&searchscope=image%2Cfilm)
-- [Speech Img] (https://www.istockphoto.com/vector/quote-mark-quote-mark-sign-blank-space-for-custom-text-vector-gm2212374457-629305630?phrase=speech%20bubble&searchscope=image%2Cfilm)
