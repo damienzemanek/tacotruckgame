@@ -5187,6 +5187,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7119844787080724550, guid: e14ad989d265b4545b109c10e3f0356e, type: 3}
+      propertyPath: managedReferences[1478797070623834224].myPickup
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7119844787080724550, guid: e14ad989d265b4545b109c10e3f0356e, type: 3}
       propertyPath: managedReferences[1478797070623834224].cookTimer
       value: 0
       objectReference: {fileID: 0}
@@ -6618,7 +6622,7 @@ PrefabInstance:
       objectReference: {fileID: 1134063485}
     - target: {fileID: 4931868767430627904, guid: 722f7f113f332db46bd5ce59fd68d677, type: 3}
       propertyPath: m_VersionIndex
-      value: 1271
+      value: 1274
       objectReference: {fileID: 0}
     - target: {fileID: 4987139520830038150, guid: 722f7f113f332db46bd5ce59fd68d677, type: 3}
       propertyPath: m_Name
@@ -14882,7 +14886,7 @@ PrefabInstance:
       objectReference: {fileID: 1588926191}
     - target: {fileID: 1016055219862827606, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_VersionIndex
-      value: 1475
+      value: 1478
       objectReference: {fileID: 0}
     - target: {fileID: 2406831437916792333, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_Mesh
@@ -14942,7 +14946,7 @@ PrefabInstance:
       objectReference: {fileID: 132487691}
     - target: {fileID: 7121517194415509603, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_VersionIndex
-      value: 1162
+      value: 1165
       objectReference: {fileID: 0}
     - target: {fileID: 8079311581235699400, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_Mesh

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using static CookwareIngredientCombinationLoc;
 
 
 /// <summary>
@@ -10,8 +11,14 @@ using UnityEngine;
 /// </summary>
 public class Stove : Cookware
 {
-    public List<Progressable> cache_groundMeatToCook = new();
-    public List<BurnableTrait> cache_groundMeatToBurn = new();
+    [Serializable]
+    public class CookableAndBurnable
+    {
+        public Progressable prog;
+        public BurnableTrait burn;
+    }
+    
+    public List<(Progressable prog, BurnableTrait burn)> cookableAndBurnable = new();
     
     [ReadOnly] public Ingredient itemOnStove;
     [Required] public CookwareIngredientCombinationLoc stoveEntryLoc;
@@ -21,11 +28,7 @@ public class Stove : Cookware
     [SerializeField, Required] protected PickupSO cookedMeatOutcomeKey;
     [SerializeField, Required] protected PickupSO burntFoodOutcome;
     [SerializeField] GameObject go_FireEff;
-    public bool isCooked = false;
     public bool isCooking = false;
-    public bool resetting;
-
-    GameObject cachedToDeleteItemOnStove = null;
     
     void Start()
     {
@@ -35,14 +38,12 @@ public class Stove : Cookware
         isCooking = false;
         go_FireEff.gameObject.SetActive(false);
     }
-
-
-
+    
     public void StartStove()
     {
         isCooking = true;
         go_FireEff.gameObject.SetActive(true);
-        if (itemOnStove == null || resetting) return;
+        if (itemOnStove == null) return;
         StopShowingInfoText();
     }
 
@@ -51,77 +52,79 @@ public class Stove : Cookware
         isCooking = false;
         go_FireEff.gameObject.SetActive(false);
         StopShowingInfoText();
-        //cookwareProgressSlider.gameObject.SetActive(false);
-        
-        if(itemOnStove && !isCooked)
+        if(itemOnStove)
             ShowInfoText("Ready!");
-        if (!isCooked || !itemOnStove) return;
-        ProduceOutcome();
-        isCooked = false;
     }
     
     public void PutItemOnStove()
     {
-        if (resetting) return;
         var item = stoveEntryLoc.recipies[cookedMeatOutcomeKey].ingredientProgress[0].ingredientPickup;
         itemOnStove = item.Get<Ingredient>();
         Debug.Log("Put Item On");
         if (isCooking) StartStove(); // Auto start cooking when detecting target
         else ShowInfoText("Ready!"); // Ready to cook
-
     }
 
     public void RemoveItemFromStove()
     {
-        //cookwareProgressSlider.gameObject.SetActive(false);
         StopShowingInfoText();
         itemOnStove = null;
         Debug.Log("Remove Item From Stove");
     }
     
-    public void StopResetTime() => resetting = false;
     
     void FixedUpdate()
     {
-        if(!stoveEntryLoc.hasAllIngredients) return;
+        if (!stoveEntryLoc.hasAllIngredients) return;
         if (itemOnStove == null) return;
         if (!isCooking) return;
-        if (resetting) return;
+
+        foreach (var item in cookableAndBurnable)
+        {
+            item.prog.OnHoldInteract(StartToBurn);
+        }
         
-        foreach (var cookable in cache_groundMeatToCook)
+        foreach (var item in cookableAndBurnable)
             cookable.OnHoldInteract(StartToBurn);
 
         foreach (var burnable in cache_groundMeatToBurn)
-        {
-            Debug.Log("burning");
-            burnable.OnHoldInteract();
-        }
-        
-        // if (!isCooked) return;
-        // transientOutcome = cookedMeatOutcomeKey;
-        // cachedToDeleteItemOnStove = itemOnStove.gameObject;
-        // //cookwareProgressSlider.gameObject.SetActive(false);
-        // ShowInfoText("Food Burning!");
+            burnable.OnHoldInteract(() => Burn(burnable));
     }
 
-    void StartToBurn()
+    void StartToBurn((Progressable prog, BurnableTrait burn) item)
     {
         Debug.Log("Started to Burn");
-        
         CacheTraitsWithOutcomeForIngredient(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, out cache_groundMeatToBurn);
+        item.burn.canBurn = true;
     }
 
-    void Burn()
+    void Burn(BurnableTrait burnable)
     {
-        
+        burnable.myPickup.gameObject.SetActive(false);
+        transientOutcome = burntFoodOutcome;
+        stoveEntryLoc.ForceRemoveItem(burnable.myPickup);
+        ProduceOutcome();
+    }
+
+    void TryStoveCookComplete()
+    {
+        if (!itemOnStove) return;
+        ProduceOutcome();
+        isCooked = false;
     }
     
 
     public override bool OnStartInteract(InteractionEventCtx ctx)
     {
-        CacheTraitsWithOutcomeForIngredient(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, out cache_groundMeatToCook);
-        StartStove();
-        
+        if (!isCooking)
+        {
+            CacheTraitsWithOutcomeForIngredient(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, out cookableAndBurnable);
+            StartStove();
+        }
+        else
+        {
+            StopStove();
+        }
         return true;
     }
 
@@ -129,17 +132,6 @@ public class Stove : Cookware
     {
         StopShowingInfoText();
         Instantiate(transientOutcome.Pr_pickup, cookwareOutcomeCreationPosition.position, Quaternion.identity);
-        //ResetProgress();
-        Destroy(cachedToDeleteItemOnStove);
-        cachedToDeleteItemOnStove = null;
-        itemOnStove = null;
-        //burntTraitReference = null;
-        stoveEntryLoc.ResetAllProgress();
-        stoveEntryLoc.hasAllIngredients = false;
-        
-        resetting = true;
-        Invoke(nameof(StopResetTime), 0.5f);
         Debug.Log("Stove: Outcome Produced");
-
     }
 }

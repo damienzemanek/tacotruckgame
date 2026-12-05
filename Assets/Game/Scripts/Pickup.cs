@@ -9,6 +9,13 @@ public class Pickup : Interactible
     public Rigidbody rb;
     [SerializeReference] public List<PickupTrait> traits = new();
 
+    protected override void Awake()
+    {
+        base.Awake();
+        foreach (var t in traits) 
+            t.myPickup = this;
+    }
+
     private void OnEnable()
     {
         if (traits == null || traits.Count == 0) return;
@@ -37,6 +44,7 @@ public class Pickup : Interactible
 [Serializable]
 public abstract class PickupTrait
 {
+    public Pickup myPickup;
     public string traitName => GetType().Name;
     public abstract void ResetTrait();
     public virtual void OnStartInteract(Action cb = null) { }
@@ -74,6 +82,7 @@ public class Progressable : PickupTrait
 [Serializable]
 public class BurnableTrait : PickupTrait
 {
+    public bool canBurn = false;
     public float burnTimer = 0;
     public float burnMaxTime = 10f;
     public bool burned;
@@ -81,7 +90,7 @@ public class BurnableTrait : PickupTrait
 
     public override void OnHoldInteract(Action cb = null)
     {
-        if (burned) return;
+        if (!canBurn || burned) return;
         burnTimer -= Time.deltaTime;
         if (burnTimer <= 0f)
         {

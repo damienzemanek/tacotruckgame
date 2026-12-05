@@ -89,7 +89,9 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
             }
         }
     }
-    
+
+    public void ForceRemoveItem(Pickup ingredientToRemove) =>
+        OnTriggerExit(ingredientToRemove.gameObject.Get<Collider>());
 
     void OnTriggerExit(Collider other)
     {
