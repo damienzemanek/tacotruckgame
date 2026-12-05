@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c73da8026feaa244f9bac6b8c40f4e68, type: 3}
+  m_Name: Freezer
+  m_EditorClassIdentifier: Assembly-CSharp::CookingUtensilScriptSOVar
+  _heightUnits: 2
+  _widthUnits: 1
+  _allowedInstances: 2
+  _allowedInstancesLeft: 0
+  _grounded: 1
+  _cookwareType: {fileID: 4005349125047721450, guid: 22298d22fdff09149b5fd67d22eb4340, type: 3}
