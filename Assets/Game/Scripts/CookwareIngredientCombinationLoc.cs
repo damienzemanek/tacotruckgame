@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using AYellowpaper.SerializedCollections;
 using EMILtools.Extensions;
 using NUnit.Framework;
 using Sirenix.OdinInspector;
@@ -10,25 +11,34 @@ using UnityEngine;
 
 public class CookwareIngredientCombinationLoc : MonoBehaviour
 {
-    [Serializable]
-    public struct IngredientCombinationProgression
+    [Serializable, InlineProperty]
+    public class CookwareRecipieProgress
     {
-        public PickupSO ingredient;
-        public GameObject ingredientGO;
-        public bool hasIngredient;
+        [ReadOnly] [UnityEngine.Range(0, 1)] public SliderWorld cookwareProgress;
+        [SerializeField, ListDrawerSettings(ShowFoldout = false)] public List<IngredientCombinationProgression> ingredientProgress;
+        [ReadOnly] [NonSerialized, ShowInInspector] public List<(Collider, int)> enteredIndiceCache = new();
+        public Action onHasAllIngredients;
+        public Action onNoLongerHasAllIngredients;
+    }
+    
+    [Serializable]
+    public class IngredientCombinationProgression
+    {
+        [Required] public PickupSO ingredient;
+        [ReadOnly] public GameObject ingredientGO;
+        [ReadOnly] public bool hasIngredient;
     }
 
     public bool preventIngredientEntries;
     public bool hasAllIngredients;
     public Cookware cookwareParent;
-    [SerializeField] public IngredientCombinationProgression[] ingredientProgress;
-    [NonSerialized, ShowInInspector] public List<(Collider, int)> enteredIndiceCache = new();
-    public Action onHasAllIngredients;
-    public Action onNoLongerHasAllIngredients;
-    private static Canvas _uiCanvas;
+    [SerializeField] public SerializedDictionary<PickupSO, CookwareRecipieProgress> recipies = new();
 
+    private static Canvas _uiCanvas;
     private static UserInterface _interfaceScript;
-    
+
+
+    public GameObject Pr_ProgressableSlider;
     
 
     void Awake()
@@ -36,39 +46,50 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
         _uiCanvas = GameObject.Find("Canvas").GetComponent<Canvas>();
     }
 
+    public CookwareRecipieProgress GetReceipie(PickupSO desiredOutcome) => recipies[desiredOutcome];
+    
     void OnTriggerEnter(Collider other)
     {
         if (preventIngredientEntries) return;
         if (!other.TryGetComponent(out Ingredient ingredient)) return;
-        int index = Array.FindIndex(ingredientProgress, p => p.ingredient == ingredient.pickup._pickupSO);
-        if (index == -1)
+
+        foreach (var recipie in recipies)
         {
-            // FOR LOGAN:
+            var progression = recipie.Value.ingredientProgress.FirstOrDefault(p => p.ingredient == ingredient.pickup._pickupSO);
+            if (progression == null)
+            {
+                _interfaceScript = _uiCanvas.GetComponent<UserInterface>();
+                if(_interfaceScript != null)
+                    _interfaceScript.SpawnNewUIText(36,Color.red,"Incompatible Item");
+                else throw new ArgumentException("User Interface script is Null.");
+                return;
+            }
+
+            progression.ingredientGO = other.gameObject;
+            recipie.Value.enteredIndiceCache.Add((other, recipie.Value.ingredientProgress.IndexOf(progression))); 
+            progression.hasIngredient = true;
+            CheckHasAllIngredients();
+
             
-            // Create a TMPRO on the player's UI that will tell the player with a dialauge prompt
-            // that they cannot put this item in the cookware because it is not a valid ingredient for this cookware.
-            // Make the prompt last for 4 seconds and disapear.
+            void CheckHasAllIngredients()
+            {
+                if (!recipie.Value.ingredientProgress.All(p => p.hasIngredient)) return;
+                Debug.Log("Cookware Ingredient Combination Loc: Has all ingredients");
+                hasAllIngredients = true;
+                recipie.Value.onHasAllIngredients?.Invoke();
+                TryConsumeConsumableIngredients();
+            }
 
-            _interfaceScript = _uiCanvas.GetComponent<UserInterface>();
-            if(_interfaceScript != null)
+            void TryConsumeConsumableIngredients()
             {
-                _interfaceScript.SpawnNewUIText(36,Color.red,"Incompatible Item");
+                foreach (var i in recipie.Value.ingredientProgress)
+                {
+                    if (!i.ingredient.ConsumableViaCookware.Contains(cookwareParent._cookwareSO)) continue;
+                    i.ingredientGO.gameObject.SetActive(false);
+                }
             }
-            else
-            {
-               throw new ArgumentException("User Interface script is Null.");
-            }
-            //
-            return;
+            
         }
-
-        ref IngredientCombinationProgression progress = ref ingredientProgress[index];
-        progress.ingredientGO = other.gameObject;
-        enteredIndiceCache.Add((other, index)); 
-        progress.hasIngredient = true;
- 
-        Debug.Log("Entered " + ingredient.pickup._pickupSO.name);
-        CheckHasAllIngredients();
         
     }
     
@@ -77,50 +98,54 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
     {
         if (!other.TryGetComponent(out Ingredient _)) return;
         if (preventIngredientEntries) return;
-        foreach (var (collider, index) in enteredIndiceCache)
+        foreach (var recipie in recipies)
         {
-            if (collider != other) continue;
-            ref IngredientCombinationProgression progress = ref ingredientProgress[index];
-            progress.hasIngredient = false;
-            progress.ingredientGO = null;
-            enteredIndiceCache.Remove((collider, index));
-            Debug.Log("Exited " + progress.ingredient.Pr_pickup.name);
-            break;
-        }
+            foreach (var (collider, index) in recipie.Value.enteredIndiceCache)
+            {
+                if (collider != other) continue;
+                IngredientCombinationProgression progress = recipie.Value.ingredientProgress[index];
+                progress.hasIngredient = false;
+                progress.ingredientGO = null;
+                recipie.Value.enteredIndiceCache.Remove((collider, index));
+                Debug.Log("Exited " + progress.ingredient.Pr_pickup.name);
+                break;
+            }
 
-        hasAllIngredients = false;
-        onNoLongerHasAllIngredients?.Invoke();
+            hasAllIngredients = false;
+            recipie.Value.onNoLongerHasAllIngredients?.Invoke();
+        }
     }
     
     
-    void CheckHasAllIngredients()
-    {
-        if (!ingredientProgress.All(p => p.hasIngredient)) return;
-        Debug.Log("Cookware Ingredient Combination Loc: Has all ingredients");
-        hasAllIngredients = true;
-        onHasAllIngredients?.Invoke();
-        TryConsumeConsumableIngredients();
-    }
-    
+
     public void SetPreventIngredientEntries(bool v) => preventIngredientEntries = v;
 
-    public void TryConsumeConsumableIngredients()
+
+    public void ResetProgress(PickupSO outcome)
     {
-        foreach (var i in ingredientProgress)
+        var recipie = recipies[outcome];
+        
+        if(recipie == null) Debug.LogError("Recipie not found when resetting progress");
+        
+        foreach (var t in recipie.ingredientProgress)
         {
-            if (!i.ingredient.ConsumableViaCookware.Contains(cookwareParent._cookwareSO)) continue;
-            i.ingredientGO.gameObject.SetActive(false);
+            t.ingredientGO = null;
+            t.hasIngredient = false;
         }
+        recipie.enteredIndiceCache.Clear();
     }
-    
-    public void ResetProgress()
+
+    public void ResetAllProgress()
     {
-        for (int i = 0; i < ingredientProgress.Length; i++)
+        foreach (var r in recipies)
         {
-            ingredientProgress[i].ingredientGO = null;
-            ingredientProgress[i].hasIngredient = false;
+            foreach (var t in r.Value.ingredientProgress)
+            {
+                t.ingredientGO = null;
+                t.hasIngredient = false;
+            }
+            r.Value.enteredIndiceCache.Clear();
         }
-        enteredIndiceCache.Clear();
     }
 }
 

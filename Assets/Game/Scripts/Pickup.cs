@@ -12,7 +12,8 @@ public class Pickup : Interactible
     private void OnEnable()
     {
         if (traits == null || traits.Count == 0) return;
-        foreach (var t in traits) t.ResetTrait();
+        traits.RemoveAll(t => t == null);
+        foreach (var t in traits) t?.ResetTrait();
     }
 
     public override InteractionEventCtx GetInteractionCtx(Interactor withInteractor) => new()
@@ -39,9 +40,9 @@ public abstract class PickupTrait
 
 
 [Serializable]
-public class CookableTrait : PickupTrait
+public class Progressable : PickupTrait
 {
-    public override string traitName => "Cookable";
+    public override string traitName => "Progressable";
     public float cookTimer = 0;
     public float cookTimeMax = 5f;
     public float perc01 =>  cookTimer / cookTimeMax;

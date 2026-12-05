@@ -1,21 +1,21 @@
 using System;
 using EMILtools.Systems;
+using NUnit.Framework;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
+using System.Collections.Generic;
+using static CookwareIngredientCombinationLoc;
 
 
 public abstract class Cookware : Interactible
 {
     [ReadOnly] public float cookwareProgress => cookwareProgressSlider.value;
-    [SerializeField, Required] public SliderWorld cookwareProgressSlider;
     [SerializeField, Required] protected Transform cookwareOutcomeCreationPosition;
-    [SerializeField, Required] protected PickupSO cookwareOutcome;
     [SerializeField, Required] public CookwareSO _cookwareSO;
     [SerializeField] public TextMeshPro txt_infoText;
-
-    public CookableTrait cookableTrait = null;
     
     public override InteractionEventCtx GetInteractionCtx(Interactor withInteractor) => new()
     {
@@ -28,13 +28,8 @@ public abstract class Cookware : Interactible
     {
         base.Awake(); 
         ResetProgress();
-        cookwareProgressSlider.gameObject.SetActive(false);
     }
 
-    private void OnEnable()
-    {
-        cookableTrait = null;
-    }
 
     public override bool OnInteract(InteractionEventCtx ctx)
     {
@@ -43,23 +38,28 @@ public abstract class Cookware : Interactible
         return true;
     }
     
-    public void ResetProgress() => cookwareProgressSlider.value = 1f;
     
-    public bool ProgressCookwareLinear()
+    public void ProgressCookwareLinear(CookwareRecipieProgress receipieProg)
     {
-        cookableTrait.cookTimer -= Time.deltaTime;
-        cookwareProgressSlider.SetSlider(cookableTrait.perc01);
-        if (!cookwareProgressSlider.IsEmpty) return false;
-        ProduceOutcome();
-        return true;
+        receipieProg
+        foreach (var p in receipieProg)
+        {
+            p.cookTimer -= Time.deltaTime;
+            ..SetSlider(p.perc01);
+            if (!cookwareProgressSlider.IsEmpty) continue;
+            ProduceOutcome();
+        }
     }
 
-    public bool ProgressCookwareDelayedOutcome()
+    public bool ProgressCookwareDelayedOutcome(List<Progressable> progressables)
     {
-        cookableTrait.cookTimer -= Time.deltaTime;
-        cookwareProgressSlider.SetSlider(cookableTrait.perc01);
-        if (!cookwareProgressSlider.IsEmpty) return false;
-        return true;
+        foreach (var p in progressables)
+        {
+            p.cookTimer -= Time.deltaTime;
+            cookwareProgressSlider.SetSlider(p.perc01);
+            if (!cookwareProgressSlider.IsEmpty) return false;
+            return true;
+        }
     }
 
     public void ShowInfoText(string txt)

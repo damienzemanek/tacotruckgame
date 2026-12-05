@@ -52,15 +52,15 @@ MonoBehaviour:
   _pickupSO: {fileID: 11400000, guid: fbb791609ef89b144bf1e6145f4fb47c, type: 2}
   _rb: {fileID: 2274258201080199909}
   traits:
-  - rid: 3631615914333962499
+  - rid: 1478797070623834225
   references:
     version: 2
     RefIds:
-    - rid: 3631615914333962499
-      type: {class: CookableTrait, ns: , asm: Assembly-CSharp}
+    - rid: 1478797070623834225
+      type: {class: Progressable, ns: , asm: Assembly-CSharp}
       data:
         cookTimer: 0
-        cookTimeMax: 4
+        cookTimeMax: 5
 --- !u!114 &2727180109390103545
 MonoBehaviour:
   m_ObjectHideFlags: 0

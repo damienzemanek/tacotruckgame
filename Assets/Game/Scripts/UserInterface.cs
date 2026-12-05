@@ -118,23 +118,16 @@ public class UserInterface : MonoBehaviour
        _newAddedText = _newTextObject.AddComponent<TextMeshProUGUI>();
        if(_uiCanvas && _newAddedText != null)
        {
-        _newAddedText.alignment = TMPro.TextAlignmentOptions.Center;
-        _newAddedText.fontSize = _fontSize;
-        _newAddedText.autoSizeTextContainer = true;
-       _newTextObject.transform.SetParent(_uiCanvas.transform);
-       _newAddedText.color = _textColor;
-       _newAddedText.AddComponent<TextHolder>();
+            _newAddedText.alignment = TextAlignmentOptions.Center;
+            _newAddedText.fontSize = _fontSize;
+            _newAddedText.autoSizeTextContainer = true;
+           _newTextObject.transform.SetParent(_uiCanvas.transform);
+           _newAddedText.color = _textColor;
+           _newAddedText.AddComponent<TextHolder>();
         
        }
-       else
-        {
-            Debug.LogError("HELP");
-
-        }
-        
        _newAddedText.text = _newTextReads;
        _newTextObject.transform.localPosition = new Vector2(Vector2.zero.x + _xOffset,Vector2.zero.y + _yOffset);
-     
     }
 
 }
