@@ -48,7 +48,7 @@ public sealed class MeatGrinder : Cookware
         isMouseHeldAndMeatIsGrinding = true;
         StopShowingInfoText();
         
-        CacheTraitsWithOutcomeForIngredient(meatEntryLoc, groundMeatOutcome, regularMeatTargetIngredient, out cache_meatsToGrind);
+       // CacheTraitsWithOutcomeForIngredient(meatEntryLoc, groundMeatOutcome, regularMeatTargetIngredient, out cache_meatsToGrind);
         return true;
     }
 

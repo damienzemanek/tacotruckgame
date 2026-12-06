@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using AYellowpaper.SerializedCollections;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -11,14 +13,7 @@ using static CookwareIngredientCombinationLoc;
 /// </summary>
 public class Stove : Cookware
 {
-    [Serializable]
-    public class CookableAndBurnable
-    {
-        public Progressable prog;
-        public BurnableTrait burn;
-    }
-    
-    public List<(Progressable prog, BurnableTrait burn)> cookableAndBurnable = new();
+    public SerializedDictionary<Type, System.Collections.IList> cache_pickupTrats = new();
     
     [ReadOnly] public Ingredient itemOnStove;
     [Required] public CookwareIngredientCombinationLoc stoveEntryLoc;
@@ -61,6 +56,11 @@ public class Stove : Cookware
         var item = stoveEntryLoc.recipies[cookedMeatOutcomeKey].ingredientProgress[0].ingredientPickup;
         itemOnStove = item.Get<Ingredient>();
         Debug.Log("Put Item On");
+
+        var burnables = cache_pickupTrats[typeof(BurnableTrait)];
+        CacheTraitsWithOutcomeForIngredient<BurnableTrait>(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, burnables);
+
+        
         if (isCooking) StartStove(); // Auto start cooking when detecting target
         else ShowInfoText("Ready!"); // Ready to cook
     }
@@ -78,28 +78,26 @@ public class Stove : Cookware
         if (!stoveEntryLoc.hasAllIngredients) return;
         if (itemOnStove == null) return;
         if (!isCooking) return;
-
-        foreach (var item in cookableAndBurnable)
-        {
-            item.prog.OnHoldInteract(StartToBurn);
-        }
         
-        foreach (var item in cookableAndBurnable)
-            cookable.OnHoldInteract(StartToBurn);
+        var cookables = cache_pickupTrats[typeof(Progressable)].OfType<Progressable>();
+        foreach (var item in cookables)
+            item.OnHoldInteract(() => StartToBurn(item));
 
-        foreach (var burnable in cache_groundMeatToBurn)
-            burnable.OnHoldInteract(() => Burn(burnable));
+        var burnables = cache_pickupTrats[typeof(BurnableTrait)].OfType<BurnableTrait>();
+        foreach (var item in burnables)
+            item.OnHoldInteract(() => TryBurn(item));
     }
 
-    void StartToBurn((Progressable prog, BurnableTrait burn) item)
+    void StartToBurn(Progressable prog)
     {
         Debug.Log("Started to Burn");
-        CacheTraitsWithOutcomeForIngredient(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, out cache_groundMeatToBurn);
-        item.burn.canBurn = true;
+        var burnables = prog.myPickup.traits.OfType<BurnableTrait>();
+        prog.myPickup.traits.OfType<BurnableTrait>().FirstOrDefault().canBurn = true;
     }
 
-    void Burn(BurnableTrait burnable)
+    void TryBurn(BurnableTrait burnable)
     {
+        if (!burnable.canBurn) return;
         burnable.myPickup.gameObject.SetActive(false);
         transientOutcome = burntFoodOutcome;
         stoveEntryLoc.ForceRemoveItem(burnable.myPickup);
@@ -110,7 +108,7 @@ public class Stove : Cookware
     {
         if (!itemOnStove) return;
         ProduceOutcome();
-        isCooked = false;
+        //isCooked = false;
     }
     
 
@@ -118,7 +116,7 @@ public class Stove : Cookware
     {
         if (!isCooking)
         {
-            CacheTraitsWithOutcomeForIngredient(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, out cookableAndBurnable);
+            //CacheTraitsWithOutcomeForIngredient(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient, out cookableAndBurnable);
             StartStove();
         }
         else

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using EMILtools.Systems;
 using NUnit.Framework;
 using Sirenix.OdinInspector;
@@ -25,31 +26,26 @@ public abstract class Cookware : Interactible
         interactor = withInteractor,
     };
     
-    public bool CacheTraitsWithOutcomeForIngredient<TTrait>(
+    public void CacheTraitsWithOutcomeForIngredient<TTrait>(
         CookwareIngredientCombinationLoc entryLoc,
         PickupSO outcomeKey,
         PickupSO searchForIngredient, 
-        out List<TTrait> cache_traitsToModify)
+        IList cache_traitsToModify)
     where TTrait : PickupTrait
     {
-        cache_traitsToModify = null;
-        
         // cache the traits of the meat
         var progression = entryLoc.recipies[outcomeKey].ingredientProgress
             .FirstOrDefault(i => i.ingredient == searchForIngredient);
         
         if (progression == null) 
-            { Debug.LogWarning("No Progression Found when searching for ingredient: " + searchForIngredient.pickupName); return false; }
-
-        cache_traitsToModify = progression
-            .ingredientPickup.traits
-            .OfType<TTrait>()
-            .ToList();
-
-        if (cache_traitsToModify.IsEmpty())
-            { Debug.LogError($"Recache: Did not find any Traits ({nameof(TTrait)} for outcomeKey {outcomeKey.pickupName})"); return false; }
-
-        return true;
+            { Debug.LogWarning("No Progression Found when searching for ingredient: " + searchForIngredient.pickupName); return; }
+        
+        var typedList = (List<TTrait>)cache_traitsToModify;
+        typedList.Clear();
+        typedList.AddRange(progression.ingredientPickup.traits.OfType<TTrait>());
+        
+        if (cache_traitsToModify.Count == 0)
+            { Debug.LogError($"Recache: Did not find any Traits ({nameof(TTrait)} for outcomeKey {outcomeKey.pickupName})"); return; }
     }
     
     // public void ProgressCookwareLinear(CookwareRecipieProgress receipieProg)
