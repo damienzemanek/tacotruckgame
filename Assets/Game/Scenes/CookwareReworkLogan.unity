@@ -2486,7 +2486,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &277629284
 Transform:
   m_ObjectHideFlags: 0
@@ -6628,6 +6628,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pr_Utensil Statin
       objectReference: {fileID: 0}
+    - target: {fileID: 4987139520830038150, guid: 722f7f113f332db46bd5ce59fd68d677, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5407202226756788561, guid: 722f7f113f332db46bd5ce59fd68d677, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.95
@@ -7025,7 +7029,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1283203841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7330,7 +7334,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1319589508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12674,7 +12678,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1762296345
 Transform:
   m_ObjectHideFlags: 0
@@ -13520,7 +13524,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1927399525
 Transform:
   m_ObjectHideFlags: 0
@@ -14984,6 +14988,10 @@ PrefabInstance:
     - target: {fileID: 2571967180391776300, guid: 9798af9774cc2174c8133585400906b8, type: 3}
       propertyPath: m_Name
       value: Pr_Fridge
+      objectReference: {fileID: 0}
+    - target: {fileID: 2571967180391776300, guid: 9798af9774cc2174c8133585400906b8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4805706236788344935, guid: 9798af9774cc2174c8133585400906b8, type: 3}
       propertyPath: m_Mesh
