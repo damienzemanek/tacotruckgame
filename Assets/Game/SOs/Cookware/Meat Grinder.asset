@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba0a3cc1a024a8c90abec86f4f445f2, type: 3}
   m_Name: Meat Grinder
   m_EditorClassIdentifier: Assembly-CSharp::CookwareSO
+  _totalAllowedInstances: 1
+  _allowedInstancesLeft: 0
+  _cookwareType: {fileID: 6676920911366529759, guid: 06b6e7f01150d4b4dbad30014c68825a, type: 3}
   cookwarePrompt: Grind Meat

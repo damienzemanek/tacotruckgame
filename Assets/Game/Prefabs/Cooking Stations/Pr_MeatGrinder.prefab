@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 98325451952463281}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.014, y: 1.401, z: 0.023449898}
+  m_LocalPosition: {x: 0.014, y: 1.401, z: 0.41744983}
   m_LocalScale: {x: 0.41619846, y: 0.14808883, z: 0.37860042}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -132,10 +132,9 @@ MonoBehaviour:
     _serializedList:
     - Key: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
       Value:
-        cookwareProgress: {fileID: 0}
         ingredientProgress:
         - ingredient: {fileID: 11400000, guid: fbb791609ef89b144bf1e6145f4fb47c, type: 2}
-          ingredientGO: {fileID: 0}
+          ingredientPickup: {fileID: 0}
           hasIngredient: 0
   Pr_ProgressableSlider: {fileID: 0}
 --- !u!1 &741937217807845938
@@ -163,7 +162,7 @@ Transform:
   m_GameObject: {fileID: 741937217807845938}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.55, z: 0}
+  m_LocalPosition: {x: 0, y: 1.55, z: 0.39399993}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -194,7 +193,7 @@ Transform:
   m_GameObject: {fileID: 1858740394423941082}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5374825, y: 0.996, z: 0.04699993}
+  m_LocalPosition: {x: 0.5374825, y: 0.996, z: 0.44099987}
   m_LocalScale: {x: 1.8508027, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1998,7 +1997,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5466469314160168310}
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0.11}
+  m_LocalPosition: {x: 0, y: 0, z: 0.50399995}
   m_LocalScale: {x: 0.099089995, y: 0.099089995, z: 0.099089995}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2200,7 +2199,7 @@ Transform:
   m_GameObject: {fileID: 7253549367897306286}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.101, y: 1.058, z: 0.055000067}
+  m_LocalPosition: {x: -0.101, y: 1.058, z: 0.449}
   m_LocalScale: {x: 0.69948, y: 0.69948, z: 0.69948}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2240,7 +2239,7 @@ Transform:
   m_GameObject: {fileID: 7257929283900481480}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.015892753, y: 1.11, z: 0.023}
+  m_LocalPosition: {x: 0.015892753, y: 1.11, z: 0.41699994}
   m_LocalScale: {x: 0.41619846, y: 0.41861382, z: 0.37860042}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2258,15 +2257,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aaca2bb2407b47c68f74d8fc1d3cbbdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeatGrinder
-  sliderWorldPrefab: {fileID: 0}
+  cache_pickupTraits:
+    _serializedList: []
   cookwareOutcomeCreationPosition: {fileID: 4399126954121178553}
   _cookwareSO: {fileID: 11400000, guid: 8e41468057e31954c84b9f4a2940fb47, type: 2}
   txt_infoText: {fileID: 5716157271329883899}
   meatEntryLoc: {fileID: 6598231553879650030}
   groundMeatOutcome: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
+  regularMeatTargetIngredient: {fileID: 0}
   hasMeatAlready: 0
-  isMouseHeldAndMeatIsGrinding: 0
-  resetting: 0
 --- !u!33 &8476130529731578413
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -3327,7 +3326,7 @@ Transform:
   m_GameObject: {fileID: 9123041127389690083}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.01, y: 0, z: -3.227}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
