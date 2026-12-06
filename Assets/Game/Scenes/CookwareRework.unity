@@ -7343,6 +7343,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c77ed56588adc44f9959846a9438f00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combiner
+  cache_pickupTraits:
+    _serializedList: []
   cookwareOutcomeCreationPosition: {fileID: 211645237}
   _cookwareSO: {fileID: 11400000, guid: 476f1c779106b2340886fed9d31e4fad, type: 2}
   txt_infoText: {fileID: 0}
@@ -13392,62 +13394,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 277629284}
     m_Modifications:
-    - target: {fileID: 3632189770186935673, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: recipies._serializedList.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3632189770186935673, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: recipies._serializedList.Array.data[0].Key
-      value: 
-      objectReference: {fileID: 11400000, guid: 80cdbf6e057478747b631b8434fcded5, type: 2}
-    - target: {fileID: 3632189770186935673, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: recipies._serializedList.Array.data[0].Value.ingredientProgress.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3632189770186935673, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: recipies._serializedList.Array.data[0].Value.ingredientProgress.Array.data[0].ingredient
-      value: 
-      objectReference: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
-    - target: {fileID: 3632189770186935673, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: recipies._serializedList.Array.data[0].Value.ingredientProgress.Array.data[0].ingredientGO
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3671423964610367141, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7df8c022794880246aaa9bf179fd54ba, type: 2}
-    - target: {fileID: 3736895231477439395, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.088137604
-      objectReference: {fileID: 0}
-    - target: {fileID: 3736895231477439395, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.088137604
-      objectReference: {fileID: 0}
-    - target: {fileID: 3736895231477439395, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.088137604
-      objectReference: {fileID: 0}
-    - target: {fileID: 3736895231477439395, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0.14858
-      objectReference: {fileID: 0}
-    - target: {fileID: 3736895231477439395, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 1.9989
-      objectReference: {fileID: 0}
-    - target: {fileID: 5562854637154186907, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: cookedMeatOutcome
-      value: 
-      objectReference: {fileID: 11400000, guid: 80cdbf6e057478747b631b8434fcded5, type: 2}
-    - target: {fileID: 5562854637154186907, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: cookedMeatOutcomeKey
-      value: 
-      objectReference: {fileID: 11400000, guid: 80cdbf6e057478747b631b8434fcded5, type: 2}
-    - target: {fileID: 5562854637154186907, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
-      propertyPath: targetProgressionIngredient
-      value: 
-      objectReference: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
     - target: {fileID: 6403042748696895801, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.209963
@@ -14886,7 +14832,7 @@ PrefabInstance:
       objectReference: {fileID: 1588926191}
     - target: {fileID: 1016055219862827606, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_VersionIndex
-      value: 1478
+      value: 1490
       objectReference: {fileID: 0}
     - target: {fileID: 2406831437916792333, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_Mesh
@@ -14946,7 +14892,7 @@ PrefabInstance:
       objectReference: {fileID: 132487691}
     - target: {fileID: 7121517194415509603, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_VersionIndex
-      value: 1165
+      value: 1177
       objectReference: {fileID: 0}
     - target: {fileID: 8079311581235699400, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_Mesh

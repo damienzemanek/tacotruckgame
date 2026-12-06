@@ -9,12 +9,19 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Linq;
+using AYellowpaper.SerializedCollections;
 using EMILtools.Extensions;
 using static CookwareIngredientCombinationLoc;
 
+using System;
+
+namespace AYellowpaper.SerializedCollections
+{
+}
 
 public abstract class Cookware : Interactible
 {
+    public SerializedDictionary<Type, IList> cache_pickupTraits = new();
     [SerializeField, Required] protected Transform cookwareOutcomeCreationPosition;
     [SerializeField, Required] public CookwareSO _cookwareSO;
     [SerializeField] public TextMeshPro txt_infoText;
@@ -26,11 +33,10 @@ public abstract class Cookware : Interactible
         interactor = withInteractor,
     };
     
-    public void CacheTraitsWithOutcomeForIngredient<TTrait>(
+    public void ClearAndReCacheTraitsWithOutcomeForIngredient<TTrait>(
         CookwareIngredientCombinationLoc entryLoc,
         PickupSO outcomeKey,
-        PickupSO searchForIngredient, 
-        IList cache_traitsToModify)
+        PickupSO searchForIngredient)
     where TTrait : PickupTrait
     {
         // cache the traits of the meat
@@ -40,11 +46,11 @@ public abstract class Cookware : Interactible
         if (progression == null) 
             { Debug.LogWarning("No Progression Found when searching for ingredient: " + searchForIngredient.pickupName); return; }
         
-        var typedList = (List<TTrait>)cache_traitsToModify;
+        var typedList = (List<TTrait>)cache_pickupTraits.GetOrAdd(typeof(TTrait), () => new List<TTrait>());
         typedList.Clear();
         typedList.AddRange(progression.ingredientPickup.traits.OfType<TTrait>());
         
-        if (cache_traitsToModify.Count == 0)
+        if (cache_pickupTraits[typeof(TTrait)].Count == 0)
             { Debug.LogError($"Recache: Did not find any Traits ({nameof(TTrait)} for outcomeKey {outcomeKey.pickupName})"); return; }
     }
     
