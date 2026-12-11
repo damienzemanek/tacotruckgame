@@ -13,7 +13,6 @@ using static CookwareIngredientCombinationLoc;
 /// </summary>
 public class Stove : Cookware
 {
-    [ReadOnly] public Ingredient itemOnStove;
     [Required] public CookwareIngredientCombinationLoc stoveEntryLoc;
     
     [SerializeField, Required] protected PickupSO targetProgressionIngredient;
@@ -36,7 +35,6 @@ public class Stove : Cookware
     {
         isCooking = true;
         go_FireEff.gameObject.SetActive(true);
-        if (itemOnStove == null) return;
         StopShowingInfoText();
     }
 
@@ -45,15 +43,12 @@ public class Stove : Cookware
         isCooking = false;
         go_FireEff.gameObject.SetActive(false);
         StopShowingInfoText();
-        if(itemOnStove)
-            ShowInfoText("Ready!");
         TryStoveCookComplete();
     }
     
     public void PutItemOnStove()
     {
         var item = stoveEntryLoc.recipies[cookedMeatOutcomeKey].ingredientProgress[0].ingredientPickup;
-        itemOnStove = item.Get<Ingredient>();
         Debug.Log("Put Item On");
 
         ClearAndReCacheTraitsWithOutcomeForIngredient<Progressable>(stoveEntryLoc, cookedMeatOutcomeKey, targetProgressionIngredient);
@@ -65,9 +60,9 @@ public class Stove : Cookware
 
     public void RemoveItemFromStove()
     {
+        if (!isCooking) return;
         StopShowingInfoText();
         TryStoveCookComplete();
-        itemOnStove = null;
         Debug.Log("Remove Item From Stove");
     }
     
@@ -75,7 +70,6 @@ public class Stove : Cookware
     void FixedUpdate()
     {
         if (!stoveEntryLoc.hasAllIngredients) return;
-        if (itemOnStove == null) return;
         if (!isCooking) return;
         
         var cookables = cache_pickupTraits[typeof(Progressable)].OfType<Progressable>();
@@ -104,17 +98,20 @@ public class Stove : Cookware
 
     void TryStoveCookComplete()
     {
-        if (!itemOnStove) return;
-        
         var progressables = cache_pickupTraits[typeof(Progressable)].OfType<Progressable>();
+
+        Debug.Break();
+        
         foreach (var item in progressables)
         {
             if (!item.reached) continue;
+            Debug.Break();
             transientOutcome = cookedMeatOutcomeKey;
             ProduceOutcome();
-            stoveEntryLoc.ForceRemoveItem(item.myPickup);
             item.myPickup.gameObject.SetActive(false);
+            stoveEntryLoc.ForceRemoveItem(item.myPickup);
         }
+
     }
     
 

@@ -89,7 +89,8 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
             }
         }
     }
-
+    
+    
     public void ForceRemoveItem(Pickup ingredientToRemove) =>
         OnTriggerExit(ingredientToRemove.gameObject.Get<Collider>());
 
@@ -114,6 +115,7 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
             recipie.Value.onNoLongerHasAllIngredients?.Invoke();
         }
     }
+    
     
     
 

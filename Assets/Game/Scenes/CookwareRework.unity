@@ -7343,8 +7343,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c77ed56588adc44f9959846a9438f00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combiner
-  cache_pickupTraits:
-    _serializedList: []
   cookwareOutcomeCreationPosition: {fileID: 211645237}
   _cookwareSO: {fileID: 11400000, guid: 476f1c779106b2340886fed9d31e4fad, type: 2}
   txt_infoText: {fileID: 0}
@@ -14832,7 +14830,7 @@ PrefabInstance:
       objectReference: {fileID: 1588926191}
     - target: {fileID: 1016055219862827606, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_VersionIndex
-      value: 1490
+      value: 1493
       objectReference: {fileID: 0}
     - target: {fileID: 2406831437916792333, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_Mesh
@@ -14892,7 +14890,7 @@ PrefabInstance:
       objectReference: {fileID: 132487691}
     - target: {fileID: 7121517194415509603, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_VersionIndex
-      value: 1177
+      value: 1180
       objectReference: {fileID: 0}
     - target: {fileID: 8079311581235699400, guid: 5a5a4f08d7edef5419603013cbe2f0a1, type: 3}
       propertyPath: m_Mesh

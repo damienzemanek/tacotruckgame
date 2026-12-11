@@ -21,7 +21,7 @@ namespace AYellowpaper.SerializedCollections
 
 public abstract class Cookware : Interactible
 {
-    public SerializedDictionary<Type, IList> cache_pickupTraits = new();
+    [DrawWithUnity, NonSerialized] public SerializedDictionary<Type, IList> cache_pickupTraits = new();
     [SerializeField, Required] protected Transform cookwareOutcomeCreationPosition;
     [SerializeField, Required] public CookwareSO _cookwareSO;
     [SerializeField] public TextMeshPro txt_infoText;
