@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using EMILtools.Extensions;
@@ -36,8 +37,16 @@ public class Ingredient : MonoBehaviour
 
         var otherPickup = comb.combinations.FirstOrDefault(c => c.ingredientSO.pickupName == collidedIngredient.pickup.pickupSO.pickupName);
         if (otherPickup != null && otherPickup.consumedWhenCombined) Destroy(collidedIngredient.pickup.gameObject);
+        else CoroutineRunner.Instance.StartCoroutine(ResetOutComeDetermineds(collidedIngredient.Get<Ingredient>()));
         
         var myPickup = comb.combinations.FirstOrDefault(c => c.ingredientSO.pickupName == pickup.pickupSO.pickupName);
         if (myPickup != null && myPickup.consumedWhenCombined) Destroy(pickup.gameObject);
+        else CoroutineRunner.Instance.StartCoroutine(ResetOutComeDetermineds(pickup.Get<Ingredient>()));
+    }
+
+    IEnumerator ResetOutComeDetermineds(Ingredient ing)
+    {
+        yield return new WaitForSeconds(0.5f);
+        ing.outcomeDetermined = false;
     }
 }

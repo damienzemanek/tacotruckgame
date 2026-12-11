@@ -39,7 +39,6 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
 
     public GameObject Pr_ProgressableSlider;
     
-
     void Awake()
     {
         _uiCanvas = GameObject.Find("Canvas").GetComponent<Canvas>();
@@ -89,6 +88,21 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
                 }
             }
         }
+    }
+    
+    void ForceConsumeConsumableIngredients()
+    {
+        foreach (var recipie in recipies)
+        {
+            foreach (var i in recipie.Value.ingredientProgress)
+            {
+                if (i.ingredient.ConsumableViaCookware.Count == 0) continue;
+                if (!i.ingredient.ConsumableViaCookware.Contains(cookwareParent._cookwareSO)) continue;
+                var obj = i.ingredientPickup.gameObject.SetActiveThen(false);
+                Destroy(obj);
+            }
+        }
+
     }
 
 

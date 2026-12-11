@@ -16,5 +16,5 @@ MonoBehaviour:
   pickupPrompt: Pickup Beef Taco
   isIngredient: 0
   art: {fileID: 21300000, guid: 99b70ef2b0acc4c44a556d238188bef2, type: 3}
-  Pr_pickup: {fileID: 3791436066758921260, guid: 927316a213592fa47a7fcd921d9b2f08, type: 3}
+  Pr_pickup: {fileID: 6454223295416072289, guid: 13530d365698a7e4a8d8c6ef90cff000, type: 3}
   ConsumableViaCookware: []
