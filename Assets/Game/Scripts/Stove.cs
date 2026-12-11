@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using AYellowpaper.SerializedCollections;
@@ -14,7 +15,8 @@ using static CookwareIngredientCombinationLoc;
 public class Stove : Cookware
 {
     [Required] public CookwareIngredientCombinationLoc stoveEntryLoc;
-    
+    [ReadOnly] public Ingredient itemOnStove;
+
     [SerializeField, Required] protected PickupSO targetProgressionIngredient;
     [ReadOnly] public PickupSO transientOutcome;
     [SerializeField, Required] protected PickupSO cookedMeatOutcomeKey;
@@ -42,7 +44,6 @@ public class Stove : Cookware
     {
         isCooking = false;
         go_FireEff.gameObject.SetActive(false);
-        StopShowingInfoText();
         TryStoveCookComplete();
     }
     
@@ -60,9 +61,12 @@ public class Stove : Cookware
 
     public void RemoveItemFromStove()
     {
-        if (!isCooking) return;
-        StopShowingInfoText();
-        TryStoveCookComplete();
+        Debug.Log("Removing Item from stove");
+        if (isCooking)
+        {
+            TryStoveCookComplete();
+        }
+        RemoveItemFromCachePickupTraits();
         Debug.Log("Remove Item From Stove");
     }
     
@@ -93,25 +97,46 @@ public class Stove : Cookware
         burnable.myPickup.gameObject.SetActive(false);
         transientOutcome = burntFoodOutcome;
         stoveEntryLoc.ForceRemoveItem(burnable.myPickup);
+        RemoveItemFromCachePickupTraits();
         ProduceOutcome();
     }
+    void RemoveItemFromCachePickupTraits()
+    {
+        if (cache_pickupTraits.TryGetValue(typeof(Progressable), out var progressableList))
+        {
+            for (int i = progressableList.Count - 1; i >= 0; i--)
+                progressableList.RemoveAt(i);
+        }
 
+        if (cache_pickupTraits.TryGetValue(typeof(BurnableTrait), out var burnableList))
+        {
+            for (int i = burnableList.Count - 1; i >= 0; i--)
+                burnableList.RemoveAt(i);
+        }
+        
+        progressableList.Clear();
+        burnableList.Clear();
+        Debug.Log("Removed Traits From Cache");
+    }
+    
     void TryStoveCookComplete()
     {
         var progressables = cache_pickupTraits[typeof(Progressable)].OfType<Progressable>();
 
-        Debug.Break();
-        
         foreach (var item in progressables)
         {
             if (!item.reached) continue;
-            Debug.Break();
+
+            var pickup = item.myPickup;
+
             transientOutcome = cookedMeatOutcomeKey;
             ProduceOutcome();
-            item.myPickup.gameObject.SetActive(false);
-            stoveEntryLoc.ForceRemoveItem(item.myPickup);
+            pickup.gameObject.SetActive(false);
+            stoveEntryLoc.ForceRemoveItem(pickup);
+            Destroy(pickup.gameObject);
+            Debug.Log("Stove Cook Complete, destroyed item");
+            break;
         }
-
     }
     
 
@@ -124,8 +149,21 @@ public class Stove : Cookware
 
     public override void ProduceOutcome()
     {
-        StopShowingInfoText();
+        stoveEntryLoc.SetPreventIngredientEntries(true);
+        stoveEntryLoc.ResetAllProgress();
+        stoveEntryLoc.hasAllIngredients = false;
+        RemoveItemFromCachePickupTraits();
         Instantiate(transientOutcome.Pr_pickup, cookwareOutcomeCreationPosition.position, Quaternion.identity);
-        Debug.Log("Stove: Outcome Produced");
+        Debug.Log("Stove: Outcome Produced"); 
+        StartCoroutine(ReEnable());
     }
+
+    IEnumerator ReEnable()
+    {
+        Debug.Log("REENABLING");
+        yield return new WaitForSeconds(0.5f);
+        Debug.Log("REEABLED");
+        stoveEntryLoc.SetPreventIngredientEntries(false);
+    }
+
 }

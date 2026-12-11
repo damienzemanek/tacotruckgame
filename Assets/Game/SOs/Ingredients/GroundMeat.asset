@@ -15,5 +15,6 @@ MonoBehaviour:
   pickupName: Ground Meat
   pickupPrompt: Pickup Ground Meat
   isIngredient: 1
+  art: {fileID: 0}
   Pr_pickup: {fileID: 804560190591661510, guid: f595f9027ab9b0a448f202cffd1f0119, type: 3}
   ConsumableViaCookware: []

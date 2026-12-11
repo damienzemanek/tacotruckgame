@@ -83,16 +83,27 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
             {
                 foreach (var i in recipie.Value.ingredientProgress)
                 {
+                    if (i.ingredient.ConsumableViaCookware.Count == 0) continue;
                     if (!i.ingredient.ConsumableViaCookware.Contains(cookwareParent._cookwareSO)) continue;
                     i.ingredientPickup.gameObject.SetActive(false);
                 }
             }
         }
     }
-    
-    
-    public void ForceRemoveItem(Pickup ingredientToRemove) =>
-        OnTriggerExit(ingredientToRemove.gameObject.Get<Collider>());
+
+
+    public void ForceRemoveItem(Pickup ingredientToRemove)
+    {
+        foreach (var recipie in recipies)
+        {
+            foreach (var (collider, index) in recipie.Value.enteredIndiceCache)
+            {
+                if (collider.gameObject.Get<Pickup>() != ingredientToRemove) continue;
+                recipie.Value.enteredIndiceCache.Remove((collider, index));
+                break;
+            }
+        }
+    }
 
     void OnTriggerExit(Collider other)
     {

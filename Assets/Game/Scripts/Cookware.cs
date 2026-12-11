@@ -15,13 +15,10 @@ using static CookwareIngredientCombinationLoc;
 
 using System;
 
-namespace AYellowpaper.SerializedCollections
-{
-}
 
 public abstract class Cookware : Interactible
 {
-    [DrawWithUnity, NonSerialized] public SerializedDictionary<Type, IList> cache_pickupTraits = new();
+    [ShowInInspector] public Dictionary<Type, IList> cache_pickupTraits = new();
     [SerializeField, Required] protected Transform cookwareOutcomeCreationPosition;
     [SerializeField, Required] public CookwareSO _cookwareSO;
     [SerializeField] public TextMeshPro txt_infoText;

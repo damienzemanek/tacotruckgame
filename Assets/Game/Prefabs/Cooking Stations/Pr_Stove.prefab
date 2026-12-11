@@ -469,7 +469,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CookwareIngredientCombinationLoc
   preventIngredientEntries: 0
   hasAllIngredients: 0
-  cookwareParent: {fileID: 5562854637154186907}
+  cookwareParent: {fileID: 0}
   recipies:
     _serializedList:
     - Key: {fileID: 11400000, guid: 80cdbf6e057478747b631b8434fcded5, type: 2}
@@ -896,7 +896,7 @@ MonoBehaviour:
   OnDetectINSP:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5562854637154186907}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Stove, Assembly-CSharp
         m_MethodName: StopStove
         m_Mode: 1
@@ -1184,7 +1184,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1569425810539128052}
-  - component: {fileID: 5562854637154186907}
   - component: {fileID: 1196187184877668107}
   - component: {fileID: 8877533403648832779}
   - component: {fileID: 3696606273740544239}
@@ -1210,31 +1209,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8524533472406539570}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5562854637154186907
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6734663889986205322}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c28f4b879bdd0fe4f85572e9b02ac28a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Stove
-  cache_pickupTraits:
-    _serializedList: []
-  cookwareOutcomeCreationPosition: {fileID: 1830737615446166996}
-  _cookwareSO: {fileID: 11400000, guid: 0c5fd7175f5682b4cb88b340394a94f6, type: 2}
-  txt_infoText: {fileID: 2449690309990516356}
-  itemOnStove: {fileID: 0}
-  stoveEntryLoc: {fileID: 3632189770186935673}
-  targetProgressionIngredient: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
-  transientOutcome: {fileID: 0}
-  cookedMeatOutcomeKey: {fileID: 11400000, guid: 80cdbf6e057478747b631b8434fcded5, type: 2}
-  burntFoodOutcome: {fileID: 11400000, guid: 661e24a8659d991459dffef4a4c61d70, type: 2}
-  go_FireEff: {fileID: 7605398009670692148}
-  isCooking: 0
 --- !u!33 &1196187184877668107
 MeshFilter:
   m_ObjectHideFlags: 0
