@@ -22,11 +22,12 @@ public class Customer : MonoBehaviour
     void OnEnable()
     {
         txt_orderNamelabel.text = "";
-        txt_customerNameLabel.text = config.customers[myIndex].customerName;
+        txt_customerNameLabel.text = "";
     }
 
     public void DisplayOrder()
     {
+        txt_customerNameLabel.text = config.customers[myIndex].customerName;
         txt_orderNamelabel.text = "Wants: " + config.customers[myIndex].order.pickupName;
         txt_orderNamelabel.gameObject.SetActive(true);
         orders.orders[myIndex].OnFinishOrder += GivenFood;

@@ -23,6 +23,10 @@ public class Stove : Cookware
     [SerializeField, Required] protected PickupSO burntFoodOutcome;
     [SerializeField] GameObject go_FireEff;
     public bool isCooking = false;
+
+    public Animator stoveAnimator;
+    public string stoveOnAnim = "StoveOn";
+    public string stoveOffAnim = "StoveOff";
     
     void Start()
     {
@@ -35,6 +39,7 @@ public class Stove : Cookware
     
     public void StartStove()
     {
+        stoveAnimator.Play(stoveOnAnim);
         isCooking = true;
         go_FireEff.gameObject.SetActive(true);
         StopShowingInfoText();
@@ -42,8 +47,10 @@ public class Stove : Cookware
 
     public void StopStove()
     {
+        stoveAnimator.Play(stoveOffAnim);
         isCooking = false;
         go_FireEff.gameObject.SetActive(false);
+        StopShowingInfoText();
         TryStoveCookComplete();
     }
     
@@ -67,6 +74,7 @@ public class Stove : Cookware
             TryStoveCookComplete();
         }
         RemoveItemFromCachePickupTraits();
+        StopShowingInfoText();
         Debug.Log("Remove Item From Stove");
     }
     
@@ -88,12 +96,14 @@ public class Stove : Cookware
     void StartToBurn(Progressable prog)
     {
         Debug.Log("Started to Burn");
+        ShowInfoText("Burning...");
         prog.myPickup.traits.OfType<BurnableTrait>().FirstOrDefault().canBurn = true;
     }
 
     void TryBurn(BurnableTrait burnable)
     {
         if (!burnable.canBurn) return;
+        StopShowingInfoText();
         burnable.myPickup.gameObject.SetActive(false);
         transientOutcome = burntFoodOutcome;
         stoveEntryLoc.ForceRemoveItem(burnable.myPickup);
@@ -114,8 +124,8 @@ public class Stove : Cookware
                 burnableList.RemoveAt(i);
         }
         
-        progressableList.Clear();
-        burnableList.Clear();
+        progressableList?.Clear();
+        burnableList?.Clear();
         Debug.Log("Removed Traits From Cache");
     }
     
