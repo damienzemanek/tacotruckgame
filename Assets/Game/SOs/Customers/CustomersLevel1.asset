@@ -16,4 +16,4 @@ MonoBehaviour:
   - customerName: Bob
     order: {fileID: 11400000, guid: fd67635e51e868c41ad4871a8e4acfbc, type: 2}
   - customerName: James
-    order: {fileID: 11400000, guid: fd67635e51e868c41ad4871a8e4acfbc, type: 2}
+    order: {fileID: 11400000, guid: d6dcbd2c60caa344a978e18b049d39cf, type: 2}
