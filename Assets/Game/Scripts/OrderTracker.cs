@@ -5,6 +5,7 @@ using DG.Tweening;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class OrderTracker : Singleton<OrderTracker>
 {
@@ -18,7 +19,7 @@ public class OrderTracker : Singleton<OrderTracker>
     }
 
     public float walkUpDuration = 4f;
-    [Required] public IngredientPlacementZone placementZone;
+    [FormerlySerializedAs("placementZone")] [Required] public IngredientPlacementZone loc;
     [Required] public CustomersConfig customersConfig;
     [Required] public GameObject customerPrefab;
     [Required] public Transform custSpawnLoc;
@@ -26,7 +27,16 @@ public class OrderTracker : Singleton<OrderTracker>
     [ReadOnly] public int currentCustomer = 0;
     [ReadOnly] public List<Order> orders = new();
 
-    private void Start()
+    protected override void Awake()
+    {
+        base.Awake();
+        loc.onHasAllIngredients += () =>
+        {
+            FinishOrder(customersConfig.customers[currentCustomer].customerName);
+        };
+    }
+
+    void Start()
     {
         currentCustomer = -1;
     }
@@ -53,6 +63,7 @@ public class OrderTracker : Singleton<OrderTracker>
         }
         SpawnCustomer();
         
+        
         // end
     }
 
@@ -62,6 +73,11 @@ public class OrderTracker : Singleton<OrderTracker>
     public void SpawnCustomer()
     {
         currentCustomer++;
+        if (customersConfig.customers.Length <= currentCustomer)
+        {
+            Debug.Log("WIN: No more customers!");
+            return;
+        }
         Sequence seq = DOTween.Sequence();
         var newCustomer = Instantiate(customerPrefab, custSpawnLoc);
         newCustomer.transform.SetParent(null);
@@ -69,24 +85,27 @@ public class OrderTracker : Singleton<OrderTracker>
         var customer = newCustomer.Get<Customer>();
         customer.config = customersConfig;
         customer.myIndex = currentCustomer;
+        SubscribeCustomer(customersConfig.customers[currentCustomer].customerName);
         seq.Append(newCustomer.transform.DOLocalMove(windowWalkUpLoc.transform.position, walkUpDuration));
         seq.OnComplete(() =>
         {
+            loc.hasAllIngredients = false;
+            loc.ResetProgress();
             customer.DisplayOrder();
             List<PickupSO> ingredients = new List<PickupSO>();
             ingredients.Add(customer.config.customers[currentCustomer].order);
-            placementZone.FillIngredientProgression(ingredients);
+            loc.FillIngredientProgression(ingredients);
         });
         seq.Play();
     }
 
 
-    public void SubscribeCustomer(string customerName, Action onFinishOrder)
+    public void SubscribeCustomer(string customerName)
     {
         Order newOrder = new()
         {
             name = customerName,
-            OnFinishOrder = onFinishOrder,
+            OnFinishOrder = null,
             complete = false
         };
         orders.Add(newOrder);

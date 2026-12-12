@@ -25,6 +25,7 @@ public class Customer : MonoBehaviour
     {
         text_name.text = "Wants: " + config.customers[myIndex].order.pickupName;
         text_name.gameObject.SetActive(true);
+        orders.orders[myIndex].OnFinishOrder += GivenFood;
     }
     
     public void GivenFood()

@@ -9,10 +9,10 @@ public class CustomersConfig : ScriptableObject
     [Serializable]
     public class CustomerData
     {
-        public string name;
+        public string customerName;
         [Required] public PickupSO order;
     }
     
     public CustomerData[] customers;
-    public string GetName(int index) => customers[index].name;
+    public string GetName(int index) => customers[index].customerName;
 }

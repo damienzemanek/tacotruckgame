@@ -14,6 +14,7 @@ public class IngredientPlacementZone : MonoBehaviour
         public bool hasIngredient;
     }
 
+    public bool isFinalLoc = false;
     public bool preventIngredientEntries;
     public bool hasAllIngredients;
     [SerializeField] public IngredientCombinationProgression[] ingredientProgress;
@@ -111,14 +112,20 @@ public class IngredientPlacementZone : MonoBehaviour
     public void TryConsumeConsumableIngredients()
     {
         foreach (var i in ingredientProgress)
-        {
-            if (!IsConsumable()) continue;
+        {   
             var ingName = i.ingredient.Pr_pickup.name;
             i.ingredientGO.gameObject.SetActive(false);
             Destroy(i.ingredientGO);
             Debug.Log("Consumable Ingredient Destroyed " + ingName);
         }
+
+        if (isFinalLoc)
+        {
+            ingredientProgress = new IngredientCombinationProgression[0];
+            enteredIndiceCache.Clear();
+        }
     }
+    
     
     public void ResetProgress()
     {
