@@ -210,8 +210,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6435897870866129779}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.83, y: 0, z: -29.103}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -219,10 +219,11 @@ Transform:
   - {fileID: 7534628285117847876}
   - {fileID: 4892560824955129790}
   - {fileID: 5963438498455556565}
+  - {fileID: 4177365243270018003}
   - {fileID: 1205926476160001234}
   - {fileID: 8684981591296839296}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7515877673938703405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,12 +236,158 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c77ed56588adc44f9959846a9438f00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Combiner
-  cache_pickupTraits:
-    _serializedList: []
   cookwareOutcomeCreationPosition: {fileID: 8684981591296839296}
   _cookwareSO: {fileID: 11400000, guid: 476f1c779106b2340886fed9d31e4fad, type: 2}
   txt_infoText: {fileID: 0}
   loc: {fileID: 1868955853067032955}
+  _userInterface: {fileID: 0}
+  transientOutcome: {fileID: 0}
+--- !u!1 &6825625992253420633
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4177365243270018003}
+  - component: {fileID: 5473389418771109238}
+  - component: {fileID: 2981788209638042816}
+  - component: {fileID: 8533341332644921188}
+  - component: {fileID: 6751553137457080532}
+  m_Layer: 0
+  m_Name: Cube (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4177365243270018003
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6825625992253420633}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.39130074, y: -0.5889682, z: 0.3913009, w: 0.5889685}
+  m_LocalPosition: {x: 0.797, y: 1.208, z: 0.221}
+  m_LocalScale: {x: 0.70326877, y: 0.16222288, z: 0.12591112}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8781916218693731295}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 67.199}
+--- !u!33 &5473389418771109238
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6825625992253420633}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &2981788209638042816
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6825625992253420633}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: f70b3a719a908734c8596c5f793e38e8, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &8533341332644921188
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6825625992253420633}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6751553137457080532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6825625992253420633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73691242fdda48dd982ef7d0b608a338, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EMILtools::DetectorMouseClick
+  state: 3
+  isRequired: 1
+  detections: []
+  OnDetectINSP:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7515877673938703405}
+        m_TargetAssemblyTypeName: Combiner, Assembly-CSharp
+        m_MethodName: Combine
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnUndetectINSP:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6886544664160189484
 GameObject:
   m_ObjectHideFlags: 0
@@ -797,7 +944,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CookwareIngredientCombinationLoc
   preventIngredientEntries: 0
   hasAllIngredients: 0
-  cookwareParent: {fileID: 0}
+  cookwareParent: {fileID: 7515877673938703405}
   recipies:
     _serializedList:
     - Key: {fileID: 11400000, guid: fd67635e51e868c41ad4871a8e4acfbc, type: 2}
@@ -807,6 +954,9 @@ MonoBehaviour:
           ingredientPickup: {fileID: 0}
           hasIngredient: 0
         - ingredient: {fileID: 11400000, guid: 61e68cecec9e12d49bacf1db513c4724, type: 2}
+          ingredientPickup: {fileID: 0}
+          hasIngredient: 0
+        - ingredient: {fileID: 11400000, guid: 6ba43eeec81e0b64f8cabe68e645d15d, type: 2}
           ingredientPickup: {fileID: 0}
           hasIngredient: 0
   Pr_ProgressableSlider: {fileID: 0}

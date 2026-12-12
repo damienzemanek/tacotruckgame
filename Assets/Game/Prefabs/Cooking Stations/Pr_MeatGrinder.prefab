@@ -1647,7 +1647,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1454
+  m_VersionIndex: 1544
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -2257,14 +2257,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aaca2bb2407b47c68f74d8fc1d3cbbdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeatGrinder
-  cache_pickupTraits:
-    _serializedList: []
   cookwareOutcomeCreationPosition: {fileID: 4399126954121178553}
   _cookwareSO: {fileID: 11400000, guid: 8e41468057e31954c84b9f4a2940fb47, type: 2}
   txt_infoText: {fileID: 5716157271329883899}
   meatEntryLoc: {fileID: 6598231553879650030}
   groundMeatOutcome: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
-  regularMeatTargetIngredient: {fileID: 0}
+  regularMeatTargetIngredient: {fileID: 11400000, guid: fbb791609ef89b144bf1e6145f4fb47c, type: 2}
   hasMeatAlready: 0
 --- !u!33 &8476130529731578413
 MeshFilter:
@@ -2299,7 +2297,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1e42bc8fa1aa684438ef94d6959e3fef, type: 2}
+  - {fileID: 2100000, guid: f70b3a719a908734c8596c5f793e38e8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3192,7 +3190,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1141
+  m_VersionIndex: 1231
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []

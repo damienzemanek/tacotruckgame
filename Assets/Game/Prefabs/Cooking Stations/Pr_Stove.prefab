@@ -896,7 +896,7 @@ MonoBehaviour:
   OnDetectINSP:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 7500128732646987907}
         m_TargetAssemblyTypeName: Stove, Assembly-CSharp
         m_MethodName: StopStove
         m_Mode: 1
@@ -1187,6 +1187,7 @@ GameObject:
   - component: {fileID: 1196187184877668107}
   - component: {fileID: 8877533403648832779}
   - component: {fileID: 3696606273740544239}
+  - component: {fileID: 7500128732646987907}
   m_Layer: 6
   m_Name: cookware
   m_TagString: Untagged
@@ -1242,7 +1243,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1e42bc8fa1aa684438ef94d6959e3fef, type: 2}
+  - {fileID: 2100000, guid: f70b3a719a908734c8596c5f793e38e8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1287,6 +1288,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7500128732646987907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6734663889986205322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c28f4b879bdd0fe4f85572e9b02ac28a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stove
+  cookwareOutcomeCreationPosition: {fileID: 1830737615446166996}
+  _cookwareSO: {fileID: 11400000, guid: 0c5fd7175f5682b4cb88b340394a94f6, type: 2}
+  txt_infoText: {fileID: 2449690309990516356}
+  stoveEntryLoc: {fileID: 3632189770186935673}
+  itemOnStove: {fileID: 0}
+  targetProgressionIngredient: {fileID: 11400000, guid: cf88071049e8ced46be8ea94fbd95535, type: 2}
+  transientOutcome: {fileID: 0}
+  cookedMeatOutcomeKey: {fileID: 11400000, guid: 80cdbf6e057478747b631b8434fcded5, type: 2}
+  burntFoodOutcome: {fileID: 11400000, guid: 661e24a8659d991459dffef4a4c61d70, type: 2}
+  go_FireEff: {fileID: 7605398009670692148}
+  isCooking: 0
 --- !u!1 &6779912756876398649
 GameObject:
   m_ObjectHideFlags: 0
