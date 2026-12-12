@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CookwareSO
   _totalAllowedInstances: 2
   _allowedInstancesLeft: 0
-  _cookwareType: {fileID: 2988581787973647185, guid: e6bc38921e2ef924babb44d96972862e, type: 3}
+  _cookwareType: {fileID: 8181390460969665768, guid: 4379a002ebd5e594baca7cfda36306e1, type: 3}
   cookwarePrompt: Throw Away
