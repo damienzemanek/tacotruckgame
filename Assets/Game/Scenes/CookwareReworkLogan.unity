@@ -7126,6 +7126,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0c5fd7175f5682b4cb88b340394a94f6, type: 2}
   - {fileID: 11400000, guid: caab8a94af18bbb448a57cd50283610f, type: 2}
   - {fileID: 11400000, guid: 3943818952be3b1418b178b5f3291648, type: 2}
+  - {fileID: 11400000, guid: feca35aa5b517b14996a5ee7a0f74c47, type: 2}
   _possibleCookwareLocations: []
   _cookwareLocationsLeft: []
   _locationsEmpty: {fileID: 1216905082}
@@ -11590,7 +11591,7 @@ PrefabInstance:
       objectReference: {fileID: 1733092892}
     - target: {fileID: 2076508532142866134, guid: 5e58dae2a17916245b4a0da95a886939, type: 3}
       propertyPath: m_VersionIndex
-      value: 278
+      value: 293
       objectReference: {fileID: 0}
     - target: {fileID: 3480403050277737547, guid: 5e58dae2a17916245b4a0da95a886939, type: 3}
       propertyPath: m_Mesh
@@ -11610,7 +11611,7 @@ PrefabInstance:
       objectReference: {fileID: 1886765338}
     - target: {fileID: 7644870488351297486, guid: 5e58dae2a17916245b4a0da95a886939, type: 3}
       propertyPath: m_VersionIndex
-      value: 387
+      value: 402
       objectReference: {fileID: 0}
     - target: {fileID: 8043123144100094969, guid: 5e58dae2a17916245b4a0da95a886939, type: 3}
       propertyPath: m_Mesh
@@ -11779,7 +11780,7 @@ PrefabInstance:
       objectReference: {fileID: 1390022356}
     - target: {fileID: 8815361537893340453, guid: 9a312c5c91055dd498496d2eb3bf020e, type: 3}
       propertyPath: m_VersionIndex
-      value: 696
+      value: 741
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

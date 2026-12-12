@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bffe66d03006de24fb5e6571afe190be, type: 3}
   m_Name: Salad
   m_EditorClassIdentifier: Assembly-CSharp::PickupSO
-  pickupName: Fish Taco
-  pickupPrompt: Pickup Fish Taco
+  pickupName: Salad
+  pickupPrompt: Pickup Salad
   isIngredient: 0
   art: {fileID: 21300000, guid: 99b70ef2b0acc4c44a556d238188bef2, type: 3}
   Pr_pickup: {fileID: 6454223295416072289, guid: f877aea250a18ee439a09f8d5bf139c7, type: 3}
