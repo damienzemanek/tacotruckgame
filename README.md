@@ -117,3 +117,8 @@ Cite any open-source assets here. Put them in a LIST, and use correctly formatte
 - [Ground Beef Img](https://hare-today.com/product/raw_ground/boneless_ground_beef_)
 - [Beef Img](https://hare-today.com/product/raw_ground/boneless_ground_beef_)
 - [Burnt Food](https://www.linkedin.com/pulse/frequently-burned-food-restaurant-kitchens-michael-niksic/)
+- [Head Of Lettuce](https://stock.adobe.com/search?k=iceberg+lettuce+salad&asset_id=12192831)
+- [Shredded Lettruce](https://stock.adobe.com/search?filters%5Bcontent_type%3Aphoto%5D=1&filters%5Bcontent_type%3Aillustration%5D=1&filters%5Bcontent_type%3Azip_vector%5D=1&filters%5Bcontent_type%3Avideo%5D=1&filters%5Bcontent_type%3Atemplate%5D=1&filters%5Bcontent_type%3A3d%5D=1&filters%5Bcontent_type%3Aimage%5D=1&k=shredded+lettuce&order=relevance&limit=100&search_page=1&search_type=usertyped&acp=&aco=shredded+lettuce&get_facets=0&asset_id=2089631241)
+- [Fish ](https://stock.adobe.com/search?filters%5Bcontent_type%3Aphoto%5D=1&filters%5Bcontent_type%3Aillustration%5D=1&filters%5Bcontent_type%3Azip_vector%5D=1&filters%5Bcontent_type%3Avideo%5D=1&filters%5Bcontent_type%3Atemplate%5D=1&filters%5Bcontent_type%3A3d%5D=1&filters%5Bcontent_type%3Aimage%5D=1&k=Fish&order=relevance&limit=100&search_page=1&search_type=usertyped&acp=&aco=Fish&get_facets=0&asset_id=278451360)
+-[ Fish Taco](https://www.istockphoto.com/illustrations/fish-taco)
+- [Salad ](https://www.istockphoto.com/vector/kawaii-salad-gm2236110418-651417973)
