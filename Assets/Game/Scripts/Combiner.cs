@@ -8,7 +8,7 @@ public class Combiner : Cookware
 {
     public CookwareIngredientCombinationLoc loc;
     public IngredientCombinationDb combinerDb => PersistentConfigurationDataHolder.Instance.combinerCombinationsDb;
-
+    [SerializeField] private UserInterface _userInterface;
     public PickupSO transientOutcome = null;
 
     public override void ProduceOutcome()
@@ -52,6 +52,7 @@ public class Combiner : Cookware
             if (!combinerDb.TryGetCombination(out var result, allIngredients.ToArray()))
             {
                 Debug.Log("No Combination Found");
+                _userInterface.SpawnNewUIText(30,Color.red,"Testing");
                 continue;
             }
 
@@ -73,4 +74,5 @@ public class Combiner : Cookware
         }
         ProduceOutcome();
     }
+    
 }
