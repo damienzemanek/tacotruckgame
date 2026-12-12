@@ -4,6 +4,7 @@ using DG.Tweening;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Customer : MonoBehaviour
 {
@@ -14,23 +15,26 @@ public class Customer : MonoBehaviour
     public Vector3 walkAwayPositionOffset;
     public float walkAwayDuration;
 
-    [Required] public TextMeshPro text_name;
+    [FormerlySerializedAs("text_name")] [Required] public TextMeshPro txt_orderNamelabel;
+    [Required] public TextMeshPro txt_customerNameLabel;
+
 
     void OnEnable()
     {
-        text_name.text = "";
+        txt_orderNamelabel.text = "";
+        txt_customerNameLabel.text = config.customers[myIndex].customerName;
     }
 
     public void DisplayOrder()
     {
-        text_name.text = "Wants: " + config.customers[myIndex].order.pickupName;
-        text_name.gameObject.SetActive(true);
+        txt_orderNamelabel.text = "Wants: " + config.customers[myIndex].order.pickupName;
+        txt_orderNamelabel.gameObject.SetActive(true);
         orders.orders[myIndex].OnFinishOrder += GivenFood;
     }
     
     public void GivenFood()
     {
-        text_name.gameObject.SetActive(false);
+        txt_orderNamelabel.gameObject.SetActive(false);
         transform.DOLocalMove(transform.position + walkAwayPositionOffset, walkAwayDuration);
     }
     
