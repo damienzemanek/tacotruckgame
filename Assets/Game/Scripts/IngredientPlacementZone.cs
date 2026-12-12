@@ -29,6 +29,17 @@ public class IngredientPlacementZone : MonoBehaviour
         _uiCanvas = GameObject.Find("Canvas").GetComponent<Canvas>();
     }
 
+    public void FillIngredientProgression(List<PickupSO> ingredients)
+    {
+        ingredientProgress = new IngredientCombinationProgression[ingredients.Count];
+        enteredIndiceCache.Clear();
+        for (int i = 0; i < ingredientProgress.Length; i++)
+        {
+            ingredientProgress[i] = new IngredientCombinationProgression();
+            ingredientProgress[i].ingredient = ingredients[i];
+        }
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (preventIngredientEntries) return;
@@ -102,8 +113,10 @@ public class IngredientPlacementZone : MonoBehaviour
         foreach (var i in ingredientProgress)
         {
             if (!IsConsumable()) continue;
+            var ingName = i.ingredient.Pr_pickup.name;
             i.ingredientGO.gameObject.SetActive(false);
             Destroy(i.ingredientGO);
+            Debug.Log("Consumable Ingredient Destroyed " + ingName);
         }
     }
     

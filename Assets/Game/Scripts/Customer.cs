@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
 
 public class Customer : MonoBehaviour
@@ -12,17 +14,22 @@ public class Customer : MonoBehaviour
     public Vector3 walkAwayPositionOffset;
     public float walkAwayDuration;
 
-    public SpriteRenderer sprRend_Order;
-    
+    [Required] public TextMeshPro text_name;
+
+    void OnEnable()
+    {
+        text_name.text = "";
+    }
+
     public void DisplayOrder()
     {
-        sprRend_Order.sprite = config.customers[myIndex].order.art;
-        sprRend_Order.gameObject.SetActive(true);
+        text_name.text = "Wants: " + config.customers[myIndex].order.pickupName;
+        text_name.gameObject.SetActive(true);
     }
     
     public void GivenFood()
     {
-        sprRend_Order.gameObject.SetActive(false);
+        text_name.gameObject.SetActive(false);
         transform.DOLocalMove(transform.position + walkAwayPositionOffset, walkAwayDuration);
     }
     

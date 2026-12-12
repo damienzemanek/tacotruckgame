@@ -70,6 +70,13 @@ public class OrderTracker : Singleton<OrderTracker>
         customer.config = customersConfig;
         customer.myIndex = currentCustomer;
         seq.Append(newCustomer.transform.DOLocalMove(windowWalkUpLoc.transform.position, walkUpDuration));
+        seq.OnComplete(() =>
+        {
+            customer.DisplayOrder();
+            List<PickupSO> ingredients = new List<PickupSO>();
+            ingredients.Add(customer.config.customers[currentCustomer].order);
+            placementZone.FillIngredientProgression(ingredients);
+        });
         seq.Play();
     }
 

@@ -4589,7 +4589,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f875843eaab14945a3178f7414af87d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrderTracker
-  walkUpDuration: 4
+  walkUpDuration: 2
   placementZone: {fileID: 1893074211}
   customersConfig: {fileID: 11400000, guid: 612d24c614121b545b1679fd211bdb36, type: 2}
   customerPrefab: {fileID: 7246577817382183618, guid: f1690db8b3601a44e98cbb67cd86ff30, type: 3}
