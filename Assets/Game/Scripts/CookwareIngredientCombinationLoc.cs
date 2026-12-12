@@ -50,19 +50,13 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
     {
         if (preventIngredientEntries) return;
         if (!other.TryGetComponent(out Ingredient ingredient)) return;
+        bool foundSomething = false;
 
         foreach (var recipie in recipies)
         {
             var progression = recipie.Value.ingredientProgress.FirstOrDefault(p => p.ingredient == ingredient.pickup.pickupSO);
-            if (progression == null)
-            {
-                _interfaceScript = _uiCanvas.GetComponent<UserInterface>();
-                if(_interfaceScript != null)
-                    _interfaceScript.SpawnNewUIText(36,Color.red,"Incompatible Item");
-                else throw new ArgumentException("User Interface script is Null.");
-                return;
-            }
-
+            if (progression != null) foundSomething = true;
+            if (progression == null) continue;
             progression.ingredientPickup = other.gameObject.Get<Pickup>();
             recipie.Value.enteredIndiceCache.Add((other, recipie.Value.ingredientProgress.IndexOf(progression))); 
             progression.hasIngredient = true;
@@ -87,6 +81,15 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
                     i.ingredientPickup.gameObject.SetActive(false);
                 }
             }
+        }
+        
+        if (!foundSomething)
+        {
+            _interfaceScript = _uiCanvas.GetComponent<UserInterface>();
+            if(_interfaceScript != null)
+                _interfaceScript.SpawnNewUIText(36,Color.red,"Incompatible Item");
+            else throw new ArgumentException("User Interface script is Null.");
+            return;
         }
     }
     

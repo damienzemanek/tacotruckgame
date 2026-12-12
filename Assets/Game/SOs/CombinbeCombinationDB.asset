@@ -39,4 +39,4 @@ MonoBehaviour:
           consumedWhenCombined: 1
         - ingredientSO: {fileID: 11400000, guid: 73de5295c7224a640afb100745958604, type: 2}
           consumedWhenCombined: 1
-        result: {fileID: 0}
+        result: {fileID: 11400000, guid: d6dcbd2c60caa344a978e18b049d39cf, type: 2}

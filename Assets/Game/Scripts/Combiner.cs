@@ -41,6 +41,8 @@ public class Combiner : Cookware
         foreach (var recipie in allRecepiesItTakes)
         {
             Debug.Log("Combiner: searching on recipie: " + recipie.ingredientProgress.Count + " ingredients" + recipie.ingredientProgress.Select(ip => ip.ingredient.name).Aggregate((a, b) => a + ", " + b));
+            if (recipie.ingredientProgress.Any(i => i.hasIngredient == false)) continue;
+            
             var allIngredients = recipie.ingredientProgress
                 .Select(ip => ip.ingredient)
                 .ToList();
