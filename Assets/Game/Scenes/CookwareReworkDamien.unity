@@ -11867,7 +11867,7 @@ PrefabInstance:
       objectReference: {fileID: 1134063485}
     - target: {fileID: 6808328464165985194, guid: b57da7755129d564bbca486de22a8b45, type: 3}
       propertyPath: m_VersionIndex
-      value: 1445
+      value: 1448
       objectReference: {fileID: 0}
     - target: {fileID: 9153497499684030751, guid: b57da7755129d564bbca486de22a8b45, type: 3}
       propertyPath: m_Name

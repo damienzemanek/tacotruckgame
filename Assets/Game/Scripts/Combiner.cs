@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using EMILtools.Extensions;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class Combiner : Cookware
@@ -11,8 +13,25 @@ public class Combiner : Cookware
     [SerializeField] private UserInterface _userInterface;
     public PickupSO transientOutcome = null;
 
+    [Required] public Animator leverAnimator;
+    [Required] public string leverAnimPull = "Pull";
+
+
+    void Start()
+    {
+        foreach (var recipie in loc.recipies)
+        {
+            recipie.Value.onHasAllIngredients += ReadyToCombine;
+            recipie.Value.onNoLongerHasAllIngredients += NotReadyToCombine;
+        }
+    }
+
+    public void ReadyToCombine() => ShowInfoText("Pull Lever to Combine");
+    public void NotReadyToCombine() => StopShowingInfoText();
+
     public override void ProduceOutcome()
     {
+        StopShowingInfoText();
         loc.SetPreventIngredientEntries(true);
         loc.ResetAllProgress();
         loc.hasAllIngredients = false;
@@ -34,6 +53,8 @@ public class Combiner : Cookware
     public void Combine()
     {
         if (!loc.hasAllIngredients) return;
+        
+        leverAnimator.Play(leverAnimPull);
 
         var ingredients = loc.recipies;
         List<CookwareIngredientCombinationLoc.CookwareRecipieProgress> allRecepiesItTakes = ingredients.Values.ToList();
