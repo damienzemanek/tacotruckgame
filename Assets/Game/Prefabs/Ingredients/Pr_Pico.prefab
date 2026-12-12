@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0229263851d8ade4ba467677491548eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickup
-  pickupSO: {fileID: 11400000, guid: 61e68cecec9e12d49bacf1db513c4724, type: 2}
+  pickupSO: {fileID: 11400000, guid: 56b2c375fa758894bb430be4521bd636, type: 2}
   rb: {fileID: 7712309863292618780}
   traits: []
   references:
