@@ -2473,6 +2473,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pr_Stove
       objectReference: {fileID: 0}
+    - target: {fileID: 8933611984914038764, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.996
+      objectReference: {fileID: 0}
+    - target: {fileID: 8933611984914038764, guid: d4981f9ebc1380244b6fae71fa2c55f7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.077
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9470,6 +9478,7 @@ GameObject:
   - component: {fileID: 1648948763}
   - component: {fileID: 1648948762}
   - component: {fileID: 1648948761}
+  - component: {fileID: 1648948765}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -9552,7 +9561,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -9650,18 +9659,30 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648948760}
-  m_LocalRotation: {x: -0, y: 0.1293747, z: -0, w: -0.9915958}
+  m_LocalRotation: {x: -0, y: 0.17307135, z: -0, w: -0.9849093}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.10856381, y: 0.10856381, z: 0.10856381}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1648575349}
-  m_LocalEulerAnglesHint: {x: 0, y: 345.133, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 340.067, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 1.44}
   m_SizeDelta: {x: 24.9869, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1648948765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648948760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 774ed797902134c45a51a8308de0dc47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BilboardText
 --- !u!1 &1653713796
 GameObject:
   m_ObjectHideFlags: 0
@@ -12132,7 +12153,7 @@ PrefabInstance:
       objectReference: {fileID: 495015402}
     - target: {fileID: 2758228942221003035, guid: 06b6e7f01150d4b4dbad30014c68825a, type: 3}
       propertyPath: m_VersionIndex
-      value: 1562
+      value: 1574
       objectReference: {fileID: 0}
     - target: {fileID: 2827720423968177658, guid: 06b6e7f01150d4b4dbad30014c68825a, type: 3}
       propertyPath: m_Mesh
@@ -12152,7 +12173,7 @@ PrefabInstance:
       objectReference: {fileID: 1027154050}
     - target: {fileID: 5371180706320558894, guid: 06b6e7f01150d4b4dbad30014c68825a, type: 3}
       propertyPath: m_VersionIndex
-      value: 1249
+      value: 1261
       objectReference: {fileID: 0}
     - target: {fileID: 6359515188312597893, guid: 06b6e7f01150d4b4dbad30014c68825a, type: 3}
       propertyPath: m_Mesh

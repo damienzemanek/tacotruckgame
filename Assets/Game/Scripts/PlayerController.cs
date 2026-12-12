@@ -1,9 +1,10 @@
 using System;
+using DesignPatterns.CreationalPatterns;
 using UnityEngine;
 using EMILtools.Extensions;
 using static UnityEngine.CursorLockMode;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : Singleton<PlayerController>
 {
     public float speed;
     
@@ -11,7 +12,11 @@ public class PlayerController : MonoBehaviour
     public CharacterController charController;
     public Transform camTransform;
 
-    void Awake() => CursorEX.Set(false, Locked);
+    protected override void Awake()
+    {
+        base.Awake();
+        CursorEX.Set(false, Locked);
+    }
 
     public void Update()
     {
