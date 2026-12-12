@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba0a3cc1a024a8c90abec86f4f445f2, type: 3}
   m_Name: TrashCan
   m_EditorClassIdentifier: Assembly-CSharp::CookwareSO
-  _totalAllowedInstances: 2
+  _totalAllowedInstances: 1
   _allowedInstancesLeft: 0
   _cookwareType: {fileID: 8181390460969665768, guid: 4379a002ebd5e594baca7cfda36306e1, type: 3}
   cookwarePrompt: Throw Away
+  _floorOnly: 1

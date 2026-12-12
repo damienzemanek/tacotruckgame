@@ -9,10 +9,13 @@ public class CookWareGeneration : MonoBehaviour
     [SerializeField] public List<Transform> _cookwareLocationsLeft = new List<Transform>();
     [SerializeField] public GameObject _locationsEmpty;
     public int _randomLocation;
-    public int _randomCookwareObjectsInt;
+    public int _cookwareObjectsInt = 0;
+    public int _cookwareLeft;
+    public bool _bottomOnly;
     public GameObject _cookwarePrefab;
     void Awake()
     {
+      
         _possibleCookwareLocations.AddRange(_locationsEmpty.GetComponentsInChildren<Transform>());
         _possibleCookwareLocations.Remove(_locationsEmpty.transform);
         for(int f = 0; f < _randomCookwareObjects.Count; f++)
@@ -21,25 +24,38 @@ public class CookWareGeneration : MonoBehaviour
             _randomCookwareObjects[f]._allowedInstancesLeft = _randomCookwareObjects[f]._totalAllowedInstances;
         }
         _cookwareLocationsLeft = _possibleCookwareLocations;
-        RamdomizeCookwareLocation();
-    }
 
-    void RamdomizeCookwareLocation()        
+    for(int i = _cookwareLocationsLeft.Count - 1; i >= 0; i--)
     {
-        for(int i = _cookwareLocationsLeft.Count; i > 0; i--)
-        {
-            _randomLocation = Random.Range(0,_cookwareLocationsLeft.Count);
-            _randomCookwareObjectsInt = Random.Range(0,_randomCookwareObjects.Count);
-            _cookwarePrefab = _randomCookwareObjects[_randomCookwareObjectsInt]._cookwareType;
-            if(_randomCookwareObjects[_randomCookwareObjectsInt]._allowedInstancesLeft > 0)
-            { 
-                _randomCookwareObjects[_randomCookwareObjectsInt]._allowedInstancesLeft --; 
-                Instantiate(_cookwarePrefab, _cookwareLocationsLeft[_randomLocation].position,_cookwareLocationsLeft[_randomLocation].rotation); 
-                _cookwareLocationsLeft.RemoveAt(_randomLocation); 
-            }
-        }
+      for(int f = _randomCookwareObjects.Count - 1; f >= 0; f--)
+    {
+ if (_randomCookwareObjects[f]._allowedInstancesLeft <= 0)
+        continue;
+
+    int _randomLocation = Random.Range(0, _cookwareLocationsLeft.Count);
+
+    if (_randomCookwareObjects[f]._floorOnly &&
+        !_cookwareLocationsLeft[_randomLocation].CompareTag("Bottom"))
+    {
+        continue;
     }
 
+    _cookwarePrefab = _randomCookwareObjects[f]._cookwareType;
 
+    Instantiate(
+        _cookwarePrefab,
+        _cookwareLocationsLeft[_randomLocation].position,
+        _cookwareLocationsLeft[_randomLocation].rotation
+    );
+
+    _randomCookwareObjects[f]._allowedInstancesLeft--;
+
+    _cookwareLocationsLeft.RemoveAt(_randomLocation);
+
+    break;
+             
+    }
+    }
+    }
 
 }

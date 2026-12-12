@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba0a3cc1a024a8c90abec86f4f445f2, type: 3}
   m_Name: Stove
   m_EditorClassIdentifier: Assembly-CSharp::CookwareSO
-  _totalAllowedInstances: 2
+  _totalAllowedInstances: 1
   _allowedInstancesLeft: 0
   _cookwareType: {fileID: 9169763881422896815, guid: 98d6b8b7df0e3b641903ed3a87fb5321, type: 3}
   cookwarePrompt: Cook Ingredients
+  _floorOnly: 1

@@ -16,3 +16,4 @@ MonoBehaviour:
   _allowedInstancesLeft: 0
   _cookwareType: {fileID: 112845970729684691, guid: 5e58dae2a17916245b4a0da95a886939, type: 3}
   cookwarePrompt: 
+  _floorOnly: 1

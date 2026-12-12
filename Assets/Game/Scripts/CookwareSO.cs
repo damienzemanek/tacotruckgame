@@ -7,4 +7,5 @@ public class CookwareSO : ScriptableObject
     public int _allowedInstancesLeft;
     public GameObject _cookwareType;
     public string cookwarePrompt;
+    public bool _floorOnly;
 }

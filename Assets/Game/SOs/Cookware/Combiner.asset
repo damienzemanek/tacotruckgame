@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba0a3cc1a024a8c90abec86f4f445f2, type: 3}
   m_Name: Combiner
   m_EditorClassIdentifier: Assembly-CSharp::CookwareSO
-  _totalAllowedInstances: 2
+  _totalAllowedInstances: 1
   _allowedInstancesLeft: 0
   _cookwareType: {fileID: 3046950631422591624, guid: c8f12dcab6a9e754ea3e3674f51cd951, type: 3}
   cookwarePrompt: 
+  _floorOnly: 1
