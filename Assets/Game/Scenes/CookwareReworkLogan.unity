@@ -7126,7 +7126,7 @@ MonoBehaviour:
   OnDetectINSP:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2013464576}
         m_TargetAssemblyTypeName: OrderTracker, Assembly-CSharp
         m_MethodName: RingBell
         m_Mode: 1
@@ -9073,6 +9073,7 @@ GameObject:
   - component: {fileID: 1648948763}
   - component: {fileID: 1648948762}
   - component: {fileID: 1648948761}
+  - component: {fileID: 1648948765}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -9122,9 +9123,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Ring Bell for
-
-    Next Customer!'
+  m_text: Ring Bell to Start Shift!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -9157,7 +9156,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -9267,6 +9266,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 1.44}
   m_SizeDelta: {x: 24.9869, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1648948765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648948760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 774ed797902134c45a51a8308de0dc47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BilboardText
 --- !u!1 &1653713796
 GameObject:
   m_ObjectHideFlags: 0
@@ -10689,6 +10700,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 775df87c91c228547817ecd62fd17036, type: 3}
+--- !u!114 &2013464576 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8002391827221150545, guid: 775df87c91c228547817ecd62fd17036, type: 3}
+  m_PrefabInstance: {fileID: 2013464575}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f875843eaab14945a3178f7414af87d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrderTracker
 --- !u!1001 &2017603119
 PrefabInstance:
   m_ObjectHideFlags: 0
