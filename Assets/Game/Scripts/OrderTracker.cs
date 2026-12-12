@@ -30,10 +30,7 @@ public class OrderTracker : Singleton<OrderTracker>
     protected override void Awake()
     {
         base.Awake();
-        loc.onHasAllIngredients += () =>
-        {
-            FinishOrder(customersConfig.customers[currentCustomer].customerName);
-        };
+        loc.onHasAllIngredients += () => FinishOrder(customersConfig.customers[currentCustomer].customerName);
     }
 
     void Start()
@@ -43,6 +40,7 @@ public class OrderTracker : Singleton<OrderTracker>
 
     public void FinishOrder(string orderName)
     {
+        Debug.Log("Finishing Order: " + orderName);
         // for logan: make foreach loop that calls .Invoke() on the order
         // then mark the order as complete
 
@@ -50,20 +48,16 @@ public class OrderTracker : Singleton<OrderTracker>
         
         foreach(Order order in orders)
         {
+            Debug.Log("Checking Order: " + order.name);
             if(order.name == orderName)
             {
+                Debug.Log("Match Found, Finishing");
                 order.OnFinishOrder?.Invoke();
-                Debug.Log(order);
                 order.complete = true;
-            }
-            else
-            {
-                return;
+                Debug.Log("Finished Order: " + orderName + "");
             }
         }
         SpawnCustomer();
-        
-        
         // end
     }
 
@@ -89,8 +83,6 @@ public class OrderTracker : Singleton<OrderTracker>
         seq.Append(newCustomer.transform.DOLocalMove(windowWalkUpLoc.transform.position, walkUpDuration));
         seq.OnComplete(() =>
         {
-            loc.hasAllIngredients = false;
-            loc.ResetProgress();
             customer.DisplayOrder();
             List<PickupSO> ingredients = new List<PickupSO>();
             ingredients.Add(customer.config.customers[currentCustomer].order);

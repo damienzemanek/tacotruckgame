@@ -123,6 +123,8 @@ public class IngredientPlacementZone : MonoBehaviour
         {
             ingredientProgress = new IngredientCombinationProgression[0];
             enteredIndiceCache.Clear();
+            hasAllIngredients = false;
+            ResetProgress();
         }
     }
     
