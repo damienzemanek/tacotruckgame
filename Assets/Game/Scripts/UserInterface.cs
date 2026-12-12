@@ -14,6 +14,7 @@ public class UserInterface : MonoBehaviour
 {
     [Required] public PlayerController _playerController;
     [SerializeField] public Canvas _uiCanvas;
+    public UserInterface _userInterface {get; private set;}
     TextMeshProUGUI _newAddedText;
     public float _timer;
 
@@ -38,6 +39,7 @@ public class UserInterface : MonoBehaviour
     
     void Awake()
     {
+        _userInterface = GetComponent<UserInterface>();
         UpdateCookbook();
         _uiCookbook.SetActive(false);
         _pageLeftButton.SetActive(false);
