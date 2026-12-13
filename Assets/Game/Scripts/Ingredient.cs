@@ -11,12 +11,14 @@ public class Ingredient : MonoBehaviour
 {
     public Pickup pickup;
     public bool outcomeDetermined;
-    
     public List<PickupTrait> traits = new();
 
     public void OnCollisionEnter(Collision collision)
     {
-        if (!collision.gameObject.TryGetComponent(out Ingredient collidedIngredient)) return;
+        if (!collision.gameObject.TryGetComponent(out Ingredient collidedIngredient))
+        {
+            return;
+        }
         
         Debug.Log($"Ingredient A: {pickup.pickupSO.name} ({pickup.pickupSO.GetEntityId()})");
         Debug.Log($"Ingredient B: {collidedIngredient.pickup.pickupSO.name} ({collidedIngredient.pickup.pickupSO.GetEntityId()})");

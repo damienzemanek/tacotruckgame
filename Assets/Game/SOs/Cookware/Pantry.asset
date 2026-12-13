@@ -17,3 +17,4 @@ MonoBehaviour:
   _cookwareType: {fileID: 2002998184608843235, guid: 8678370912b43e94db3d259680b0d2f9, type: 3}
   cookwarePrompt: 
   _floorOnly: 0
+  _ceilingOnly: 1

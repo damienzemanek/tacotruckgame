@@ -17,7 +17,6 @@ public class UserInterface : MonoBehaviour
     public UserInterface _userInterface {get; private set;}
     TextMeshProUGUI _newAddedText;
     public float _timer;
-
     [SerializeField] public string _textName;
     [SerializeField] public int _fontSize = 36;
     [SerializeField] public Color _textColor = Color.black;

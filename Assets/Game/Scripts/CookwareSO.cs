@@ -8,4 +8,5 @@ public class CookwareSO : ScriptableObject
     public GameObject _cookwareType;
     public string cookwarePrompt;
     public bool _floorOnly;
+    public bool _ceilingOnly;
 }

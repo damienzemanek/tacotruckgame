@@ -86,10 +86,7 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
         if (!foundSomething)
         {
             _interfaceScript = _uiCanvas.GetComponent<UserInterface>();
-            if(_interfaceScript != null)
-                _interfaceScript.SpawnNewUIText(36,Color.red,"Incompatible Item");
-            else throw new ArgumentException("User Interface script is Null.");
-            return;
+            throw new ArgumentException("User Interface script is Null.");
         }
     }
     

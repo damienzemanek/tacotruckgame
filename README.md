@@ -122,3 +122,10 @@ Cite any open-source assets here. Put them in a LIST, and use correctly formatte
 - [Fish ](https://stock.adobe.com/search?filters%5Bcontent_type%3Aphoto%5D=1&filters%5Bcontent_type%3Aillustration%5D=1&filters%5Bcontent_type%3Azip_vector%5D=1&filters%5Bcontent_type%3Avideo%5D=1&filters%5Bcontent_type%3Atemplate%5D=1&filters%5Bcontent_type%3A3d%5D=1&filters%5Bcontent_type%3Aimage%5D=1&k=Fish&order=relevance&limit=100&search_page=1&search_type=usertyped&acp=&aco=Fish&get_facets=0&asset_id=278451360)
 -[ Fish Taco](https://www.istockphoto.com/illustrations/fish-taco)
 - [Salad ](https://www.istockphoto.com/vector/kawaii-salad-gm2236110418-651417973)
+- [Tortilla Texture] https://stock.adobe.com/search?k=tortilla 
+- [Monster Animations and Rig] https://www.mixamo.com/#/?page=1&query=zombie&type=Motion%2CMotionPack
+- [Monster Models and Textures] (modified) http://fab.com/listings/f81ffb7d-8983-4fba-a462-80fa685f587a
+- [Model for Ground Beef and Diced Tomatoes and Cut letuce] https://www.fab.com/listings/f391f684-9eeb-4e7e-aa42-d83bf16aa9a2
+- [Monster Sounds] (modified) https://freesound.org/people/Vladislav_Sazonov/sounds/865251/
+- [Game Over Sound] (modified) https://freesound.org/people/Bikkit99/sounds/837802/ 
+- [Ding Sound] https://freesound.org/people/Bikkit99/sounds/837802/ 

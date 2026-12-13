@@ -11,7 +11,6 @@ public class CookWareGeneration : MonoBehaviour
     public int _randomLocation;
     public int _cookwareObjectsInt = 0;
     public int _cookwareLeft;
-    public bool _bottomOnly;
     public GameObject _cookwarePrefab;
     void Awake()
     {
@@ -34,8 +33,11 @@ public class CookWareGeneration : MonoBehaviour
 
     int _randomLocation = Random.Range(0, _cookwareLocationsLeft.Count);
 
-    if (_randomCookwareObjects[f]._floorOnly &&
-        !_cookwareLocationsLeft[_randomLocation].CompareTag("Bottom"))
+    if (_randomCookwareObjects[f]._floorOnly && !_cookwareLocationsLeft[_randomLocation].CompareTag("Bottom"))
+    {
+        continue;
+    }
+        if (_randomCookwareObjects[f]._ceilingOnly && !_cookwareLocationsLeft[_randomLocation].CompareTag("Top"))
     {
         continue;
     }
