@@ -24,12 +24,20 @@ public class CookWareGeneration : MonoBehaviour
         }
         _cookwareLocationsLeft = _possibleCookwareLocations;
 
-    for(int i = _cookwareLocationsLeft.Count - 1; i >= 0; i--)
-    {
       for(int f = _randomCookwareObjects.Count - 1; f >= 0; f--)
     {
- if (_randomCookwareObjects[f]._allowedInstancesLeft <= 0)
-        continue;
+        int _remaining = Mathf.Max(0, _randomCookwareObjects[f]._totalAllowedInstances);
+            _randomCookwareObjects[f]._allowedInstancesLeft = _remaining;
+
+        int _maxAttempts = _cookwareLocationsLeft.Count;
+            int _attempts = 0;
+        while (_remaining > 0 && _cookwareLocationsLeft.Count > 0 && _attempts < _maxAttempts)
+    {
+    _attempts++;
+    if (_cookwareLocationsLeft.Count <= 0)
+        {
+            break;
+        }
 
     int _randomLocation = Random.Range(0, _cookwareLocationsLeft.Count);
 
@@ -44,19 +52,12 @@ public class CookWareGeneration : MonoBehaviour
 
     _cookwarePrefab = _randomCookwareObjects[f]._cookwareType;
 
-    Instantiate(
-        _cookwarePrefab,
-        _cookwareLocationsLeft[_randomLocation].position,
-        _cookwareLocationsLeft[_randomLocation].rotation
-    );
+    Instantiate(_cookwarePrefab,_cookwareLocationsLeft[_randomLocation].position,_cookwareLocationsLeft[_randomLocation].rotation);
 
-    _randomCookwareObjects[f]._allowedInstancesLeft--;
-
-    _cookwareLocationsLeft.RemoveAt(_randomLocation);
-
-    break;
-             
-    }
+                _remaining--;
+                _randomCookwareObjects[f]._allowedInstancesLeft = _remaining;
+                _cookwareLocationsLeft.RemoveAt(_randomLocation);
+    }    
     }
     }
 

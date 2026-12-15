@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using TMPro;
-using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.Serialization;
 
