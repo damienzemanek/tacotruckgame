@@ -6,7 +6,7 @@ using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
-
+using UnityEngine.SceneManagement;
 public class OrderTracker : Singleton<OrderTracker>
 {
     
@@ -69,7 +69,7 @@ public class OrderTracker : Singleton<OrderTracker>
         currentCustomer++;
         if (customersConfig.customers.Length <= currentCustomer)
         {
-            Debug.Log("WIN: No more customers!");
+            SceneManager.LoadScene("Title");
             return;
         }
         Sequence seq = DOTween.Sequence();

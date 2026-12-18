@@ -40,6 +40,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5387554439659580318}
     m_Modifications:
+    - target: {fileID: 2981788209638042816, guid: a01666b027eb6484288d38ab8f8ab845, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 95d82f21965fd934aa9ef4b91da8bd20, type: 2}
+    - target: {fileID: 5884433217291209868, guid: a01666b027eb6484288d38ab8f8ab845, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6ca54ba922fceaa4ab1ee3bee9ed461c, type: 2}
     - target: {fileID: 6435897870866129779, guid: a01666b027eb6484288d38ab8f8ab845, type: 3}
       propertyPath: m_Name
       value: Combiner

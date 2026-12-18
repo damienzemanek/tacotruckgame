@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7df8c022794880246aaa9bf179fd54ba, type: 2}
+  - {fileID: 2100000, guid: d279b759b34796d44bfcca49299b0836, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1713,7 +1713,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 696
+  m_VersionIndex: 807
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1768,7 +1768,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7df8c022794880246aaa9bf179fd54ba, type: 2}
+  - {fileID: 2100000, guid: d279b759b34796d44bfcca49299b0836, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1889,7 +1889,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7df8c022794880246aaa9bf179fd54ba, type: 2}
+  - {fileID: 2100000, guid: d279b759b34796d44bfcca49299b0836, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2142,8 +2142,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5767623980639486170, guid: 9798af9774cc2174c8133585400906b8, type: 3}
       propertyPath: m_VersionIndex
-      value: 696
+      value: 807
       objectReference: {fileID: 0}
+    - target: {fileID: 5872855877738107789, guid: 9798af9774cc2174c8133585400906b8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d279b759b34796d44bfcca49299b0836, type: 2}
     - target: {fileID: 7170634655491559557, guid: 9798af9774cc2174c8133585400906b8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.025
@@ -2192,6 +2196,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8305246588437953318, guid: 9798af9774cc2174c8133585400906b8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d279b759b34796d44bfcca49299b0836, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3621856649421702065, guid: 9798af9774cc2174c8133585400906b8, type: 3}

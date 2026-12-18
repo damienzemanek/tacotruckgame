@@ -130,3 +130,6 @@ Cite any open-source assets here. Put them in a LIST, and use correctly formatte
 - [Game Over Sound] (modified) https://freesound.org/people/Bikkit99/sounds/837802/ 
 - [Ding Sound] https://freesound.org/people/Bikkit99/sounds/837802/ 
 - [Night Ambiance] https://freesound.org/people/221098HariPotter/sounds/655589/ 
+- [Title Screen Icons] https://game-icons.net/
+- [Title Screen Font] https://www.dafont.com/horrors.font 
+- [Sky HDR] https://polyhaven.com/a/qwantani_moonrise_puresky
