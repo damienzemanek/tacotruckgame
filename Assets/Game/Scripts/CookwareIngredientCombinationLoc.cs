@@ -34,7 +34,6 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
     [SerializeField] public SerializedDictionary<PickupSO, CookwareRecipieProgress> recipies = new();
 
     private static Canvas _uiCanvas;
-    private static UserInterface _interfaceScript;
 
 
     public GameObject Pr_ProgressableSlider;
@@ -81,12 +80,6 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
                     i.ingredientPickup.gameObject.SetActive(false);
                 }
             }
-        }
-        
-        if (!foundSomething)
-        {
-            _interfaceScript = _uiCanvas.GetComponent<UserInterface>();
-            throw new ArgumentException("User Interface script is Null.");
         }
     }
     

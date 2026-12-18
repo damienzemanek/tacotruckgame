@@ -10,7 +10,7 @@ using UnityEditor;
 using System.Collections.Generic;
 using EMILtools.Core;
 
-public class UserInterface : MonoBehaviour
+public class UserInterface : DesignPatterns.CreationalPatterns.Singleton<UserInterface>
 {
     [Required] public PlayerController _playerController;
     [SerializeField] public Canvas _uiCanvas;

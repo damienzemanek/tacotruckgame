@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class PlayQuit : MonoBehaviour
 {
+    
     public void Play()
     {
         SceneManager.LoadScene("CookwareReworkLogan");
@@ -14,5 +15,10 @@ public class PlayQuit : MonoBehaviour
     public void Return()
     {
         SceneManager.LoadScene("Title");
+    }
+
+    public void LoadScene(int index)
+    {
+        SceneManager.LoadScene(index);
     }
 }
