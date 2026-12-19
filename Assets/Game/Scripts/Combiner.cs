@@ -10,7 +10,6 @@ public class Combiner : Cookware
 {
     public CookwareIngredientCombinationLoc loc;
     public IngredientCombinationDb combinerDb => PersistentConfigurationDataHolder.Instance.combinerCombinationsDb;
-    [SerializeField] private UserInterface _userInterface;
     public PickupSO transientOutcome = null;
 
     [Required] public Animator leverAnimator;
@@ -26,8 +25,15 @@ public class Combiner : Cookware
         }
     }
 
-    public void ReadyToCombine() => ShowInfoText("Pull Lever to Combine");
-    public void NotReadyToCombine() => StopShowingInfoText();
+    public void ReadyToCombine()
+    {
+        ShowInfoText("Pull Lever to Combine");
+    }
+
+    public void NotReadyToCombine()
+    {
+        StopShowingInfoText();
+    }
 
     public override void ProduceOutcome()
     {
@@ -49,20 +55,36 @@ public class Combiner : Cookware
         loc.SetPreventIngredientEntries(false);
     }
 
+    public void TryCleanup()
+    {
+        // Clean up destroyed or null ingredient references
+        foreach (var recipie in loc.recipies.Values)
+        {
+            recipie.ingredientProgress.RemoveAll(ip =>
+                ip == null ||
+                ip.ingredient == null ||
+                ip.ingredientPickup == null ||
+                ip.ingredientPickup.gameObject == null);
+        }
+    }
 
     public void Combine()
     {
+        
         if (!loc.hasAllIngredients) return;
         
-        leverAnimator.Play(leverAnimPull);
+        Debug.Log("Combiner: Combining");
 
         var ingredients = loc.recipies;
         List<CookwareIngredientCombinationLoc.CookwareRecipieProgress> allRecepiesItTakes = ingredients.Values.ToList();
 
+        leverAnimator.Play(leverAnimPull);
+        
+        
         foreach (var recipie in allRecepiesItTakes)
         {
             Debug.Log("Combiner: searching on recipie: " + recipie.ingredientProgress.Count + " ingredients" + recipie.ingredientProgress.Select(ip => ip.ingredient.name).Aggregate((a, b) => a + ", " + b));
-            if (recipie.ingredientProgress.Any(i => i.hasIngredient == false)) continue;
+            if (recipie.ingredientProgress.Any(i => i.ingredientPickup == null)) continue;
             
             var allIngredients = recipie.ingredientProgress
                 .Select(ip => ip.ingredient)
@@ -71,18 +93,22 @@ public class Combiner : Cookware
             var allIngredientProgss = recipie.ingredientProgress
                 .Select(ip => ip.ingredientPickup)
                 .ToList();
+            
 
             if (!combinerDb.TryGetCombination(out var result, allIngredients.ToArray()))
             {
                 Debug.Log("No Combination Found");
-                _userInterface?.SpawnNewUIText(30,Color.red,"Testing");
+                UserInterface.Instance.SpawnNewUIText(30,Color.red,"Testing");
                 continue;
             }
 
-            for (int i = allIngredientProgss.Count - 1; i >= 0; i--)
+            if (allIngredientProgss.All(p => p != null))
             {
-                var obj = allIngredientProgss[i].gameObject.SetActiveThen(false);
-                Destroy(obj);
+                for (int i = allIngredientProgss.Count - 1; i >= 0; i--)
+                {
+                    var obj = allIngredientProgss[i].gameObject.SetActiveThen(false);
+                    Destroy(obj);
+                }
             }
             
             transientOutcome = result.result;

@@ -60,14 +60,17 @@ MonoBehaviour:
     - rid: 3631615914333962496
       type: {class: BurnableTrait, ns: , asm: Assembly-CSharp}
       data:
+        myPickup: {fileID: 0}
+        canBurn: 0
         burnTimer: 0
-        burnMaxTime: 5
+        burnMaxTime: 8
         burned: 0
     - rid: 7064613010749259884
       type: {class: Progressable, ns: , asm: Assembly-CSharp}
       data:
+        myPickup: {fileID: 0}
         cookTimer: 0
-        cookTimeMax: 5
+        cookTimeMax: 15
         reached: 0
 --- !u!114 &2727180109390103545
 MonoBehaviour:
