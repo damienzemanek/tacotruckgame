@@ -1,5 +1,4 @@
 # GDIM32-Final
-<hr>
 
 ## Check-In Milestone 1 - Nov 5
 ### Group Report
