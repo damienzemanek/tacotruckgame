@@ -79,8 +79,6 @@ Prompt 2:
 
 Programming isn’t my strongest skill, however, I intend to grow upon it with the help of the people surrounding me and the internet. The scripts that I made either took an extremely short amount of time (such as the trash can (30 minutes)) to the complex UI system (~5 hours). My Devlogs are accurate as for what I've learned and the tasks I have completed, as for time estimates, it is VERY hard to pin down such a wide ranging span of variables. The main problem I am facing right now is that not all of our tasks are done at the moment, which is very concerning to me. I have been doing my best to keep up with Damien, but that can be hard with his limited availability, which is one of the contributors to my stress at the moment. My best solution would be to put some of the less important tasks on the backlog until I can catch up.
 
-<hr>
-
 # Final Submission
 We used Inheritence and polymorphism with the scriptable objects and the cookware to make the game's various cookware elements function as intended. Our finite state machine is not only for animations, but the machine that determines the NPCs and the order they appear in. Our model view controller is prevalent, especially since the UI is heavily impacted by gameplay.
 
