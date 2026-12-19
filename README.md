@@ -82,27 +82,26 @@ Programming isn’t my strongest skill, however, I intend to grow upon it with t
 
 <hr>
 
-## Check-In Milestone 3 - Dec 17
+## Check-In Milestone 3 - Dec 18
 ### Group Report
-Put your group check-in Devlog here.
+We used Inheritence and polymorphism with the scriptable objects and the cookware to make the game's various cookware elements function as intended. Our finite state machine is not only for animations, but the machine that determines the NPCs and the order they appear in. Our model view controller is prevalent, especially since the UI is heavily impacted by gameplay.
 
 ### Damien Zemanek
 Put your individual check-in Devlog here.
 
 ### Logan Kane
-Put your individual check-in Devlog here.
+I contributed a lot to the game over time, I not only added some of the final artwork, but I added the shuffling of the cookware, made the knives float when not picked up, changed the cookbook, Added a main menu, Added NPC art, Added sounds, Finished the level greybox, cited assets added, and probably, more, but I can't really remember right now... That said, i'm sure i did more than just those few things. (not to sound egotistical)
 
 <hr>
 
 # Final Submission
-Group Devlog
-Put your group Devlog here.
+We used Inheritence and polymorphism with the scriptable objects and the cookware to make the game's various cookware elements function as intended. Our finite state machine is not only for animations, but the machine that determines the NPCs and the order they appear in. Our model view controller is prevalent, especially since the UI is heavily impacted by gameplay.
 
 ### Damien Zemanek
 Put your individual final Devlog here.
 
 ### Logan Kane
-Put your individual final Devlog here.
+I contributed a lot to the game over time, I not only added some of the final artwork, but I added the shuffling of the cookware, made the knives float when not picked up, changed the cookbook, Added a main menu, Added NPC art, Added sounds, Finished the level greybox, cited assets added, and probably, more, but I can't really remember right now... That said, i'm sure i did more than just those few things. (not to sound egotistical)
 
 
 # Open-Source Assets
@@ -133,3 +132,4 @@ Cite any open-source assets here. Put them in a LIST, and use correctly formatte
 - [Title Screen Icons] https://game-icons.net/
 - [Title Screen Font] https://www.dafont.com/horrors.font 
 - [Sky HDR] https://polyhaven.com/a/qwantani_moonrise_puresky
+
