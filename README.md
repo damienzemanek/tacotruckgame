@@ -97,9 +97,6 @@ I contributed a lot to the game over time, I not only added some of the final ar
 
 # Open-Source Assets
 Cite any open-source assets here. Put them in a LIST, and use correctly formatted LINKS.
-
-# Open-Source Assets
-Cite any open-source assets here. Put them in a LIST, and use correctly formatted LINKS.
 - [Pico Image](https://stock.adobe.com/ch_fr/images/bowl-of-tasty-pico-de-gallo-salsa-on-white-background/439779240)
 - [Tomato Image](https://www.istockphoto.com/photos/tomato)
 - [Knife Img](https://www.istockphoto.com/photos/knife)
