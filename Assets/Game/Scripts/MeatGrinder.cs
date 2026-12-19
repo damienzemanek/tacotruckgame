@@ -11,6 +11,7 @@ public sealed class MeatGrinder : Cookware
     [Required] public CookwareIngredientCombinationLoc meatEntryLoc;
     [Required] public PickupSO groundMeatOutcome;
     [Required] public PickupSO regularMeatTargetIngredient;
+    [Required] public GameObject go_arrows;
     public bool hasMeatAlready;
 
     protected override void Awake()
@@ -19,7 +20,11 @@ public sealed class MeatGrinder : Cookware
         meatEntryLoc.recipies[groundMeatOutcome].onHasAllIngredients += PutMeatInGrinder;
     }
 
-    void Start() => StopShowingInfoText();
+    void Start()
+    {
+        StopShowingInfoText();
+        go_arrows.gameObject.SetActive(false);
+    }
 
     public void PutMeatInGrinder()
     {
@@ -49,6 +54,9 @@ public sealed class MeatGrinder : Cookware
         }
 
         var progressbles = (List<Progressable>)cache_pickupTraits[typeof(Progressable)];
+        bool empty = progressbles.Count == 0;
+        go_arrows.gameObject.SetActive(!empty);
+        if (empty) return true;
         progressbles.ForEach(t => t.OnHoldInteract(ProduceOutcome));
         return base.OnHoldInteract(ctx);
     }
@@ -57,7 +65,6 @@ public sealed class MeatGrinder : Cookware
     public override bool OnStopInteract(InteractionEventCtx ctx)
     {
         InternlOnStopInteractMeatGrinder();
-        
         Debug.Log("Meat Grinder: Stopped using");
         return base.OnStopInteract(ctx);
     }
@@ -65,6 +72,7 @@ public sealed class MeatGrinder : Cookware
 
     void InternlOnStopInteractMeatGrinder()
     {
+        go_arrows.gameObject.SetActive(false);
         if(hasMeatAlready) ShowInfoText("Ready!");
         else StopShowingInfoText();
     }
@@ -77,6 +85,15 @@ public sealed class MeatGrinder : Cookware
         hasMeatAlready = false;
         meatEntryLoc.hasAllIngredients = false;
         InternlOnStopInteractMeatGrinder();
+        
+        // reset loc
+        var progressbles = (List<Progressable>)cache_pickupTraits[typeof(Progressable)];
+        if(progressbles.Count > 0) meatEntryLoc.ForceRemoveItem(progressbles[0].myPickup);
+        meatEntryLoc.ResetAllProgress();
+        
+        // reset cache triats
+        cache_pickupTraits.Remove(typeof(Progressable));
+        
         Debug.Log("Meat Grinder: Produced meat");
 
     }

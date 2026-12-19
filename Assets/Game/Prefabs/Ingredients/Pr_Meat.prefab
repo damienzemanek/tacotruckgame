@@ -59,8 +59,10 @@ MonoBehaviour:
     - rid: 1478797070623834225
       type: {class: Progressable, ns: , asm: Assembly-CSharp}
       data:
+        myPickup: {fileID: 0}
         cookTimer: 0
         cookTimeMax: 5
+        reached: 0
 --- !u!114 &2727180109390103545
 MonoBehaviour:
   m_ObjectHideFlags: 0

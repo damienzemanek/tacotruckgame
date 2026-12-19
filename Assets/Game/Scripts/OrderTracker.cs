@@ -33,6 +33,13 @@ public class OrderTracker : Singleton<OrderTracker>
         loc.onHasAllIngredients += () => FinishOrder(customersConfig.customers[currentCustomer].customerName);
     }
 
+    [Button]
+    public void ImmeideteWin()
+    {
+        currentCustomer = customersConfig.customers.Length;
+        SpawnCustomer();
+    }
+    
     void Start()
     {
         currentCustomer = -1;
@@ -69,7 +76,8 @@ public class OrderTracker : Singleton<OrderTracker>
         currentCustomer++;
         if (customersConfig.customers.Length <= currentCustomer)
         {
-            SceneManager.LoadScene("Title");
+            TimeTracker.Instance.Won();
+            Invoke(nameof(Win), 3f);
             return;
         }
         Sequence seq = DOTween.Sequence();
@@ -103,4 +111,9 @@ public class OrderTracker : Singleton<OrderTracker>
         orders.Add(newOrder);
     }
 
+
+    void Win()
+    {
+        SceneManager.LoadScene("Title");
+    }
 }

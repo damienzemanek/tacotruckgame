@@ -25,7 +25,6 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
     {
         [Required] public PickupSO ingredient;
         [ReadOnly] public Pickup ingredientPickup;
-        [ReadOnly] public bool hasIngredient;
     }
 
     public bool preventIngredientEntries;
@@ -58,13 +57,12 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
             if (progression == null) continue;
             progression.ingredientPickup = other.gameObject.Get<Pickup>();
             recipie.Value.enteredIndiceCache.Add((other, recipie.Value.ingredientProgress.IndexOf(progression))); 
-            progression.hasIngredient = true;
             CheckHasAllIngredients();
 
             
             void CheckHasAllIngredients()
             {
-                if (!recipie.Value.ingredientProgress.All(p => p.hasIngredient)) return;
+                if (recipie.Value.ingredientProgress.Any(p => p.ingredientPickup == null)) return;
                 Debug.Log("Cookware Ingredient Combination Loc: Has all ingredients");
                 hasAllIngredients = true;
                 recipie.Value.onHasAllIngredients?.Invoke();
@@ -122,7 +120,6 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
             {
                 if (collider != other) continue;
                 IngredientCombinationProgression progress = recipie.Value.ingredientProgress[index];
-                progress.hasIngredient = false;
                 progress.ingredientPickup = null;
                 recipie.Value.enteredIndiceCache.Remove((collider, index));
                 Debug.Log("Exited " + progress.ingredient.Pr_pickup.name);
@@ -143,14 +140,16 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
     public void ResetProgress(PickupSO outcome)
     {
         var recipie = recipies[outcome];
-        
-        if(recipie == null) Debug.LogError("Recipie not found when resetting progress");
+
+        if (recipie == null)
+        {
+            Debug.LogWarning("Recipie not found when resetting progress");
+            return;
+        }
         
         foreach (var t in recipie.ingredientProgress)
-        {
             t.ingredientPickup = null;
-            t.hasIngredient = false;
-        }
+
         recipie.enteredIndiceCache.Clear();
     }
 
@@ -159,10 +158,8 @@ public class CookwareIngredientCombinationLoc : MonoBehaviour
         foreach (var r in recipies)
         {
             foreach (var t in r.Value.ingredientProgress)
-            {
                 t.ingredientPickup = null;
-                t.hasIngredient = false;
-            }
+
             r.Value.enteredIndiceCache.Clear();
         }
     }
