@@ -98,7 +98,7 @@ public class Combiner : Cookware
             if (!combinerDb.TryGetCombination(out var result, allIngredients.ToArray()))
             {
                 Debug.Log("No Combination Found");
-                UserInterface.Instance.SpawnNewUIText(30,Color.red,"Testing");
+                _userInterface?.SpawnNewUIText(30,Color.red,"Testing");
                 continue;
             }
 

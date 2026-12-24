@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientCombinationDb
   db:
   - rid: 1565592677434523786
-  - rid: 1565592680846590086
   references:
     version: 2
     RefIds:
@@ -22,7 +21,7 @@ MonoBehaviour:
       type: {class: IngredientCombinationDb/IngredientCombinationResult, ns: , asm: Assembly-CSharp}
       data:
         combinations:
-        - ingredientSO: {fileID: 11400000, guid: 56b2c375fa758894bb430be4521bd636, type: 2}
+        - ingredientSO: {fileID: 11400000, guid: 61e68cecec9e12d49bacf1db513c4724, type: 2}
           consumedWhenCombined: 1
         - ingredientSO: {fileID: 11400000, guid: 80cdbf6e057478747b631b8434fcded5, type: 2}
           consumedWhenCombined: 1
@@ -39,4 +38,4 @@ MonoBehaviour:
           consumedWhenCombined: 1
         - ingredientSO: {fileID: 11400000, guid: 73de5295c7224a640afb100745958604, type: 2}
           consumedWhenCombined: 1
-        result: {fileID: 11400000, guid: d6dcbd2c60caa344a978e18b049d39cf, type: 2}
+        result: {fileID: 0}
