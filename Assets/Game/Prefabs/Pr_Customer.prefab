@@ -1,10 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
-<<<<<<< HEAD
 --- !u!1 &400710551271703749
-=======
---- !u!1 &4531113539777894061
->>>>>>> parent of 3469778 (change???)
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -12,51 +8,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-<<<<<<< HEAD
   - component: {fileID: 6737955565897087774}
   - component: {fileID: 2936199969611069614}
   - component: {fileID: 2294171790017912953}
   m_Layer: 6
   m_Name: txt_name
-=======
-  - component: {fileID: 4323414850852453603}
-  - component: {fileID: 3646161578661508515}
-  m_Layer: 0
-  m_Name: vis
->>>>>>> parent of 3469778 (change???)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
-<<<<<<< HEAD
 --- !u!224 &6737955565897087774
 RectTransform:
-=======
---- !u!4 &4323414850852453603
-Transform:
->>>>>>> parent of 3469778 (change???)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< HEAD
   m_GameObject: {fileID: 400710551271703749}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 0.6101, z: 1}
-=======
-  m_GameObject: {fileID: 4531113539777894061}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.49805754, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
->>>>>>> parent of 3469778 (change???)
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7238997849994500539}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< HEAD
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0.03, y: 1.434}
@@ -64,20 +39,11 @@ Transform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &2936199969611069614
 MeshRenderer:
-=======
---- !u!212 &3646161578661508515
-SpriteRenderer:
-  serializedVersion: 3
->>>>>>> parent of 3469778 (change???)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< HEAD
   m_GameObject: {fileID: 400710551271703749}
-=======
-  m_GameObject: {fileID: 4531113539777894061}
->>>>>>> parent of 3469778 (change???)
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -86,11 +52,7 @@ SpriteRenderer:
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
-<<<<<<< HEAD
   m_RayTracingMode: 2
-=======
-  m_RayTracingMode: 0
->>>>>>> parent of 3469778 (change???)
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
@@ -100,11 +62,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-<<<<<<< HEAD
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-=======
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
->>>>>>> parent of 3469778 (change???)
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -117,11 +75,7 @@ SpriteRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-<<<<<<< HEAD
   m_SelectedEditorRenderState: 3
-=======
-  m_SelectedEditorRenderState: 0
->>>>>>> parent of 3469778 (change???)
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
@@ -131,7 +85,6 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-<<<<<<< HEAD
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &2294171790017912953
 MonoBehaviour:
@@ -229,20 +182,6 @@ MonoBehaviour:
   m_renderer: {fileID: 2936199969611069614}
   m_maskType: 0
 --- !u!1 &2041484269379141525
-=======
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!1 &4564723987387948026
->>>>>>> parent of 3469778 (change???)
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -250,51 +189,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-<<<<<<< HEAD
   - component: {fileID: 1934642232389960513}
   - component: {fileID: 1082384588238416366}
   - component: {fileID: 1122020147695691097}
   m_Layer: 6
   m_Name: txt_order
-=======
-  - component: {fileID: 8800516405714304173}
-  - component: {fileID: 5545137163504198641}
-  m_Layer: 0
-  m_Name: Speech
->>>>>>> parent of 3469778 (change???)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
-<<<<<<< HEAD
 --- !u!224 &1934642232389960513
 RectTransform:
-=======
---- !u!4 &8800516405714304173
-Transform:
->>>>>>> parent of 3469778 (change???)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< HEAD
   m_GameObject: {fileID: 2041484269379141525}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 0.6101, z: 1}
-=======
-  m_GameObject: {fileID: 4564723987387948026}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.965, y: 1.151, z: -0.027}
-  m_LocalScale: {x: 0.083477445, y: 0.041576568, z: 0.083477445}
->>>>>>> parent of 3469778 (change???)
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7238997849994500539}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< HEAD
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0.03, y: 1.207}
@@ -302,20 +220,11 @@ Transform:
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &1082384588238416366
 MeshRenderer:
-=======
---- !u!212 &5545137163504198641
-SpriteRenderer:
-  serializedVersion: 3
->>>>>>> parent of 3469778 (change???)
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< HEAD
   m_GameObject: {fileID: 2041484269379141525}
-=======
-  m_GameObject: {fileID: 4564723987387948026}
->>>>>>> parent of 3469778 (change???)
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -324,11 +233,7 @@ SpriteRenderer:
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
-<<<<<<< HEAD
   m_RayTracingMode: 2
-=======
-  m_RayTracingMode: 0
->>>>>>> parent of 3469778 (change???)
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
@@ -338,11 +243,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-<<<<<<< HEAD
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-=======
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
->>>>>>> parent of 3469778 (change???)
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -355,11 +256,7 @@ SpriteRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-<<<<<<< HEAD
   m_SelectedEditorRenderState: 3
-=======
-  m_SelectedEditorRenderState: 0
->>>>>>> parent of 3469778 (change???)
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
@@ -369,7 +266,6 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-<<<<<<< HEAD
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &1122020147695691097
 MonoBehaviour:
@@ -466,19 +362,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 1082384588238416366}
   m_maskType: 0
-=======
-  m_Sprite: {fileID: 21300000, guid: ea06752b73b44514581b6d04c981e70d, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
->>>>>>> parent of 3469778 (change???)
 --- !u!1 &7246577817382183618
 GameObject:
   m_ObjectHideFlags: 0
@@ -510,14 +393,9 @@ Transform:
   m_LocalScale: {x: 1, y: 2.0078, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-<<<<<<< HEAD
   - {fileID: 1934642232389960513}
   - {fileID: 6737955565897087774}
   - {fileID: 9167208642161473520}
-=======
-  - {fileID: 4323414850852453603}
-  - {fileID: 8800516405714304173}
->>>>>>> parent of 3469778 (change???)
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9112488475066794515
@@ -536,7 +414,6 @@ MonoBehaviour:
   config: {fileID: 0}
   walkAwayPositionOffset: {x: 10, y: 0, z: 0}
   walkAwayDuration: 5
-<<<<<<< HEAD
   _monsterVoice: {fileID: 7360566005347547443}
   _monsterOrder: {fileID: 8300000, guid: 6e471da3cad0f46469b19dec121e4456, type: 3}
   _monsterAngry: {fileID: 8300000, guid: 6f1de61b1160102469060050d94797a6, type: 3}
@@ -545,9 +422,6 @@ MonoBehaviour:
   _anim: {fileID: 3315163520125155797}
   txt_orderNamelabel: {fileID: 1122020147695691097}
   txt_customerNameLabel: {fileID: 2294171790017912953}
-=======
-  sprRend_Order: {fileID: 0}
->>>>>>> parent of 3469778 (change???)
 --- !u!65 &2299652009120629880
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -569,7 +443,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 0.2}
   m_Center: {x: 0, y: 0.5, z: 0}
-<<<<<<< HEAD
 --- !u!1001 &8697241213881913371
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -778,5 +651,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5075142d9ba1cc344b432e9d363c4f45, type: 3}
   m_PrefabInstance: {fileID: 8697241213881913371}
   m_PrefabAsset: {fileID: 0}
-=======
->>>>>>> parent of 3469778 (change???)
